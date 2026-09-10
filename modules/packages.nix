@@ -91,6 +91,8 @@ in
     inputs.windscribe.packages.${system}.default
     lm_sensors
     tigervnc
+    toilet
+    cowsay
   ];
 
   fonts.packages = with pkgs; [
