@@ -1,0 +1,54 @@
+#!/bin/sh
+
+refresh() {
+  pkill -RTMIN+8 waybar 2>/dev/null || true
+}
+
+if pgrep -x rofi >/dev/null 2>&1; then
+  pkill -x rofi
+  exit 0
+fi
+
+powered=$(bluetoothctl show 2>/dev/null | awk '/Powered:/ { print $2 }')
+
+selection=$(
+  {
+    if [ "$powered" = "yes" ]; then
+      printf '%s\n' '󰂲  Turn Bluetooth Off'
+      printf '%s\n' '󰂯  Open Bluetooth Manager'
+      bluetoothctl devices 2>/dev/null | while read -r _ mac name; do
+        [ -n "$mac" ] || continue
+        if bluetoothctl info "$mac" 2>/dev/null | grep -q 'Connected: yes'; then
+          icon='󰂱'
+          state='Connected'
+        else
+          icon='󰂲'
+          state='Paired'
+        fi
+        printf '%s  %s — %s  %s\n' "$icon" "$name" "$state" "$mac"
+      done
+    else
+      printf '%s\n' '󰂲  Turn Bluetooth On'
+    fi
+  } | rofi -dmenu -i -config /etc/xdg/rofi/bluetooth.rasi -p 'Bluetooth'
+)
+
+case "$selection" in
+  *'Turn Bluetooth On') bluetoothctl power on ;;
+  *'Turn Bluetooth Off') bluetoothctl power off ;;
+  *'Open Bluetooth Manager') blueman-manager & ;;
+  *)
+    mac=$(printf '%s\n' "$selection" | awk '{ print $NF }')
+    case "$mac" in
+      ??:??:??:??:??:??)
+        if bluetoothctl info "$mac" 2>/dev/null | grep -q 'Connected: yes'; then
+          bluetoothctl disconnect "$mac"
+        else
+          bluetoothctl connect "$mac"
+        fi
+        ;;
+    esac
+    ;;
+esac
+
+refresh

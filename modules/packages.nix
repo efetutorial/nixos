@@ -1,0 +1,100 @@
+{ pkgs, inputs, ... }:
+
+let
+  system = pkgs.stdenv.hostPlatform.system;
+in
+
+{
+  environment.pathsToLink = [
+    "/share/color-schemes"
+    "/share/kstyle"
+  ];
+  environment.systemPackages = with pkgs; [
+    fastfetch
+    git
+    nodejs
+    kitty
+    i3status
+    kdePackages.dolphin
+    haruna
+    kdePackages.kde-cli-tools
+    kdePackages.kio
+    kdePackages.kio-extras
+    kdePackages.breeze
+    kdePackages.plasma-integration
+    kdePackages.ffmpegthumbs
+    kdePackages.qtsvg
+    codex
+    bfs
+    atuin
+    bat
+    bottom
+    brightnessctl
+    cliphist
+    direnv
+    grim
+    pavucontrol
+    nix-direnv
+    ripgrep
+    slurp
+    swaynotificationcenter
+    swayr
+    swappy
+    tig
+    libnotify
+    waybar
+    rofi
+    waypaper
+    wf-recorder
+    wl-clipboard
+    playerctl
+    awww
+    zsh
+    discord
+    htop
+    unzip
+    wine
+    python3
+    gh
+    prismlauncher
+    heroic
+    obs-studio
+    polychromatic
+    spotify
+    jdk21
+    jdk25
+    ffmpeg-full
+    unrar
+    zip
+    aria2
+    traceroute
+    bind
+    file
+    binutils
+    nmap
+    vim
+    libreoffice
+    kdePackages.kdenlive
+    frei0r
+    davinci-resolve
+    inputs.areofyl-fetch.packages.${system}.default
+    emacsPackages.kdeconnect
+    figlet
+    antigravity-ide
+    exodus
+    kdePackages.kdeconnect-kde
+    termius
+    neovim
+    inputs.concord.packages.${system}.default
+    librewolf
+    code
+    inputs.windscribe.packages.${system}.default
+    lm_sensors
+    tigervnc
+  ];
+
+  fonts.packages = with pkgs; [
+    font-awesome
+    nerd-fonts.symbols-only
+  ];
+}
