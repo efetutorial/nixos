@@ -98,7 +98,7 @@ in
 
   environment.etc."sway/config.d/max-baz.conf".text = ''
     set $mod Mod4
-    default_border pixel 2
+    default_border pixel 1
     default_floating_border none
     hide_edge_borders --i3 none
     tiling_drag disable
