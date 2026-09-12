@@ -19,6 +19,7 @@
     ./modules/desktop/waybar.nix
     ./modules/desktop/hyprlock.nix
     ./modules/desktop/apps.nix
+    ./modules/desktop/nvim.nix
   ];
 
   system.stateVersion = "26.05";

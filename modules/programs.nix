@@ -37,5 +37,7 @@
     "video/3gpp2" = "org.kde.haruna.desktop";
     "video/x-matroska-3d" = "org.kde.haruna.desktop";
     "video/x-ogm+ogg" = "org.kde.haruna.desktop";
+
+    "application/zip" = "org.kde.ark.desktop";
   };
 }

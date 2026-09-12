@@ -6,7 +6,7 @@
     font_family monospace
     font_size 11.0
     background #1d2021
-    background_opacity 0.95
+    background_opacity 0.90
     dynamic_background_opacity yes
     foreground #ebdbb2
     cursor #ebdbb2

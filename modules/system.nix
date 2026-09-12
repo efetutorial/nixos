@@ -18,6 +18,9 @@
       }).gpu-screen-recorder;
   };
 
+  #openrgb
+  services.hardware.openrgb.enable = true;
+
   xdg.icons.enable = true;
   virtualisation.vmware.host.enable = true;
 

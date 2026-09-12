@@ -93,6 +93,10 @@ in
     tigervnc
     toilet
     cowsay
+    kdePackages.ark
+    openrgb
+    discord-ptb
+    btop
   ];
 
   fonts.packages = with pkgs; [
