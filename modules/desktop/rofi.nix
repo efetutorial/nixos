@@ -74,7 +74,7 @@
         ;;
       *Lock) ${pkgs.hyprlock}/bin/hyprlock --config /etc/xdg/hypr/hyprlock.conf ;;
       *Suspend) ${pkgs.systemd}/bin/systemctl suspend ;;
-      *'Log out') ${pkgs.sway}/bin/swaymsg exit ;;
+      *'Log out') ${pkgs.niri}/bin/niri msg action quit --skip-confirmation ;;
       *Reboot) ${pkgs.systemd}/bin/systemctl reboot ;;
       *'Power off') ${pkgs.systemd}/bin/systemctl poweroff ;;
     esac

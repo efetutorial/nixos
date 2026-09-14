@@ -52,12 +52,17 @@ in
       "position": "top",
       "height": 28,
       "spacing": 0,
-      "modules-left": ["custom/nix", "sway/workspaces", "sway/mode"],
+      "modules-left": ["niri/workspaces"],
       "modules-center": ["clock"],
       "modules-right": ["mpris", "tray", "custom/bluetooth", "custom/nightlight", "pulseaudio", "cpu", "memory"],
-      "sway/workspaces": {
-        "disable-scroll": true,
-        "format": "{name}"
+      "niri/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+          "default": "󰄰",
+          "active": "󰄯",
+          "focused": "󰄯",
+          "urgent": "󰀦"
+        }
       },
       "custom/nix": {
         "format": "",
@@ -93,8 +98,8 @@ in
         "spacing": 7
       },
       "clock": {
-        "format": "  {:%H:%M}",
-        "format-alt": "  {:%a, %d %b}",
+        "format": "{:%d.%m.%Y  %H:%M}",
+        "format-alt": "{:%A, %d %B %Y  %H:%M:%S}",
         "tooltip-format": "<big>{:%Y %B}</big>\\n<tt><small>{calendar}</small></tt>"
       },
       "cpu": {
@@ -146,7 +151,6 @@ in
 
     #custom-nix,
     #workspaces,
-    #mode,
     #mpris,
     #clock {
       background: transparent;
@@ -191,11 +195,6 @@ in
     #mpris.paused,
     #mpris.stopped {
       color: @muted;
-    }
-
-    #mode {
-      color: @yellow;
-      padding: 0 10px;
     }
 
     #tray {
@@ -261,6 +260,5 @@ in
     #memory.critical {
       color: @red;
     }
-
   '';
 }

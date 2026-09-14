@@ -14,7 +14,7 @@
     ./modules/desktop/fish.nix
     ./modules/desktop/kitty.nix
     ./modules/desktop/rofi.nix
-    ./modules/desktop/sway.nix
+    ./modules/desktop/niri
     ./modules/desktop/gsr-ui.nix
     ./modules/desktop/waybar.nix
     ./modules/desktop/hyprlock.nix

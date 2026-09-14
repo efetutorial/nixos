@@ -38,7 +38,6 @@ in
     ripgrep
     slurp
     swaynotificationcenter
-    swayr
     swappy
     tig
     libnotify
@@ -97,6 +96,8 @@ in
     openrgb
     discord-ptb
     btop
+    cemu
+    joycond-cemuhook
   ];
 
   fonts.packages = with pkgs; [
