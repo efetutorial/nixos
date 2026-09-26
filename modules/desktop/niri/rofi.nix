@@ -1,24 +1,15 @@
 { pkgs, ... }:
 
 {
-  environment.etc."sway/scripts/rofi-launcher-toggle".mode = "0755";
-  environment.etc."sway/scripts/rofi-launcher-toggle".text = ''
+  environment.systemPackages = with pkgs; [
+    bluez
+    cliphist
+    rofi
+  ];
+
+  environment.etc."niri/scripts/cliphist-menu".mode = "0755";
+  environment.etc."niri/scripts/cliphist-menu".text = ''
     #!/bin/sh
-    flag="''${XDG_RUNTIME_DIR:-/tmp}/sway-rice-ignore-super-release"
-    if [ -e "$flag" ]; then
-      rm -f "$flag"
-      exit 0
-    fi
-
-    pkill -x rofi || rofi -config /etc/xdg/rofi/config.rasi -show drun -p ""
-  '';
-
-  environment.etc."sway/scripts/cliphist-menu".mode = "0755";
-  environment.etc."sway/scripts/cliphist-menu".text = ''
-    #!/bin/sh
-    flag="''${XDG_RUNTIME_DIR:-/tmp}/sway-rice-ignore-super-release"
-    : > "$flag"
-
     if pgrep -x rofi >/dev/null 2>&1; then
       pkill -x rofi
       exit 0
@@ -59,8 +50,8 @@
     [ -n "$item" ] && printf "%s" "$item" | cliphist decode | wl-copy
   '';
 
-  environment.etc."sway/scripts/rofi-power-menu".mode = "0755";
-  environment.etc."sway/scripts/rofi-power-menu".text = ''
+  environment.etc."niri/scripts/rofi-power-menu".mode = "0755";
+  environment.etc."niri/scripts/rofi-power-menu".text = ''
     #!/bin/sh
 
     case "''${1:-}" in
@@ -123,11 +114,11 @@
   '';
 
   environment.etc."xdg/rofi/power-menu.rasi".source = ./power-menu.rasi;
-  environment.etc."sway/scripts/bluetooth-status" = {
+  environment.etc."niri/scripts/bluetooth-status" = {
     source = ./bluetooth-status;
     mode = "0755";
   };
-  environment.etc."sway/scripts/bluetooth-menu" = {
+  environment.etc."niri/scripts/bluetooth-menu" = {
     source = ./bluetooth-menu;
     mode = "0755";
   };

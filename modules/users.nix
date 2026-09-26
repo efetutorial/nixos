@@ -7,6 +7,7 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "uinput"
     ];
     shell = pkgs.fish;
   };

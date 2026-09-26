@@ -1,4 +1,3 @@
-# i know this sucks
 {
   config,
   lib,
@@ -69,10 +68,7 @@ let
   };
 in
 {
-  environment.systemPackages = [
-    iriunWebcam
-    pkgs.android-tools
-  ];
+  environment.systemPackages = [ iriunWebcam ];
 
   boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
   boot.kernelModules = [ "v4l2loopback" ];

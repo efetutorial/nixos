@@ -22,6 +22,8 @@ let
   };
 in
 {
+  environment.systemPackages = [ pkgs.waybar ];
+
   environment.etc."xdg/gammastep/config.ini".text = ''
     [general]
     temp-day=4000
@@ -67,7 +69,7 @@ in
       "custom/nix": {
         "format": "",
         "tooltip": false,
-        "on-click": "rofi -config /etc/xdg/rofi/config.rasi -theme /etc/xdg/rofi/power-menu.rasi -show powermenu -modi 'powermenu:bash /etc/sway/scripts/rofi-power-menu'"
+        "on-click": "rofi -config /etc/xdg/rofi/config.rasi -theme /etc/xdg/rofi/power-menu.rasi -show powermenu -modi 'powermenu:bash /etc/niri/scripts/rofi-power-menu'"
       },
       "mpris": {
         "format": "{title}",
@@ -81,11 +83,11 @@ in
         "on-click-middle": "playerctl previous"
       },
       "custom/bluetooth": {
-        "exec": "/etc/sway/scripts/bluetooth-status",
+        "exec": "/etc/niri/scripts/bluetooth-status",
         "return-type": "json",
         "interval": 5,
         "signal": 8,
-        "on-click": "/etc/sway/scripts/bluetooth-menu"
+        "on-click": "/etc/niri/scripts/bluetooth-menu"
       },
       "custom/nightlight": {
         "exec": "${gammastepToggle}/bin/gammastep-toggle",
