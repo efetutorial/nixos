@@ -1,4 +1,4 @@
-# i know this sucks
+# Iriun's upstream client is distributed as a Debian package.
 {
   config,
   lib,
@@ -69,10 +69,7 @@ let
   };
 in
 {
-  environment.systemPackages = [
-    iriunWebcam
-    pkgs.android-tools
-  ];
+  environment.systemPackages = [ iriunWebcam ];
 
   boot.extraModulePackages = [ config.boot.kernelPackages.v4l2loopback ];
   boot.kernelModules = [ "v4l2loopback" ];

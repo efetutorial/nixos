@@ -14,7 +14,6 @@ in
     git
     nodejs
     kitty
-    i3status
     kdePackages.dolphin
     haruna
     kdePackages.kde-cli-tools
@@ -29,25 +28,16 @@ in
     atuin
     bat
     bottom
-    brightnessctl
-    cliphist
     direnv
     grim
     pavucontrol
     nix-direnv
     ripgrep
     slurp
-    swaynotificationcenter
     swappy
     tig
     libnotify
-    waybar
-    rofi
-    waypaper
     wf-recorder
-    wl-clipboard
-    playerctl
-    awww
     zsh
     discord
     htop
@@ -98,10 +88,12 @@ in
     btop
     cemu
     joycond-cemuhook
-  ];
-
-  fonts.packages = with pkgs; [
-    font-awesome
-    nerd-fonts.symbols-only
+    protonplus
+    hyfetch
+    obsidian
+    gamescope
+    yazi
+    llama-cpp
+    android-tools
   ];
 }

@@ -30,18 +30,6 @@
     set main-view = date:relative id:yes author:full commit-title:yes,graph,refs,overflow=no
   '';
 
-  environment.etc."xdg/swaync/config.json".text = ''
-    {
-      "image-visibility": "when-available",
-      "hide-on-clear": true,
-      "positionY": "bottom"
-    }
-  '';
-
-  environment.etc."xdg/swayr/config.toml".text = ''
-    [focus]
-    lockin_delay = 0
-  '';
   environment.etc."xdg/kdeglobals".source =
     "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors";
 

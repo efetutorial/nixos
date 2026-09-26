@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 let
   gsrUi = pkgs.stdenv.mkDerivation (finalAttrs: {
@@ -63,6 +63,14 @@ let
   });
 in
 {
+  programs.gpu-screen-recorder = {
+    enable = true;
+    package =
+      (import inputs.nixpkgs-gsr {
+        system = pkgs.stdenv.hostPlatform.system;
+      }).gpu-screen-recorder;
+  };
+
   environment.systemPackages = [ gsrUi ];
 
   # The upstream hotkey helper needs only this capability to create its virtual

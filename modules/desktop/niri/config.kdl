@@ -7,6 +7,10 @@
 // Find the full list of options on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Input
 input {
+    // Let systemd-logind handle the case power button. Niri's default is
+    // suspend, which can leave this desktop stuck during resume.
+    disable-power-key-handling
+
     keyboard {
         xkb {
             // You can set rules, model, layout, variant and options.
@@ -47,7 +51,6 @@ input {
     mouse {
         // off
         // natural-scroll
-        // Match the old Sway/libinput mouse settings exactly.
         accel-speed 0.0
         accel-profile "flat"
         // scroll-method "no-scroll"
@@ -563,7 +566,7 @@ binds {
     Mod+Shift+Equal { set-window-height "+10%"; }
 
     // Move the focused window between the floating and the tiling layout.
-    Mod+V       { spawn "/etc/sway/scripts/cliphist-menu"; }
+    Mod+V       { spawn "/etc/niri/scripts/cliphist-menu"; }
     Mod+Ctrl+V  { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 

@@ -7,17 +7,17 @@
     ./hardware-configuration.nix
     ./local-machine.nix
     ./modules/system.nix
+    ./modules/audio.nix
+    ./modules/fonts.nix
+    ./modules/hardware
+    ./modules/networking
+    ./modules/services
     ./modules/users.nix
     ./modules/packages.nix
-    ./modules/iriun-webcam.nix
     ./modules/programs.nix
     ./modules/desktop/fish.nix
     ./modules/desktop/kitty.nix
-    ./modules/desktop/rofi.nix
     ./modules/desktop/niri
-    ./modules/desktop/gsr-ui.nix
-    ./modules/desktop/waybar.nix
-    ./modules/desktop/hyprlock.nix
     ./modules/desktop/apps.nix
     ./modules/desktop/nvim.nix
   ];
