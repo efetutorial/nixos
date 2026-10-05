@@ -96,5 +96,11 @@ in
     yazi
     llama-cpp-cuda
     android-tools
+    spotify-player
+    nvtopPackages.nvidia
+    tigervnc
+    readest
+    qbittorrent
+    remmina
   ];
 }
