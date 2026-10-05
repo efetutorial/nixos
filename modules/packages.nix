@@ -47,6 +47,7 @@ in
     gh
     prismlauncher
     heroic
+    inputs.twintaillauncher.packages.${system}.default
     obs-studio
     polychromatic
     spotify

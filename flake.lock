@@ -74,6 +74,24 @@
         "type": "github"
       }
     },
+    "flake-utils_2": {
+      "inputs": {
+        "systems": "systems_2"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1777954456,
@@ -144,6 +162,7 @@
         "concord": "concord",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-gsr": "nixpkgs-gsr",
+        "twintaillauncher": "twintaillauncher",
         "windscribe": "windscribe"
       }
     },
@@ -183,6 +202,21 @@
         "type": "github"
       }
     },
+    "systems_2": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
     "treefmt-nix": {
       "inputs": {
         "nixpkgs": [
@@ -201,6 +235,27 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "twintaillauncher": {
+      "inputs": {
+        "flake-utils": "flake-utils_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1791117600,
+        "narHash": "sha256-vNKA5ToIv7O9lQG0XTut81lsZocPyUeqVQwvY10jMmc=",
+        "owner": "axioncs",
+        "repo": "twintaillauncher-flake",
+        "rev": "84ca3b662548007b231b1a1f3b4bf269f6fbd7ec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "axioncs",
+        "repo": "twintaillauncher-flake",
         "type": "github"
       }
     },
