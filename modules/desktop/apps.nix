@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  environment.etc."xdg/dolphinrc".source = ./dolphin/dolphinrc;
+
   environment.etc."xdg/bat/config".text = ''
     --plain
     --theme=gruvbox-dark
