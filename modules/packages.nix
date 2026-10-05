@@ -94,7 +94,7 @@ in
     obsidian
     gamescope
     yazi
-    llama-cpp
+    llama-cpp-cuda
     android-tools
   ];
 }
