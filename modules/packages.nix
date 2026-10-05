@@ -102,5 +102,10 @@ in
     readest
     qbittorrent
     remmina
+    pnpm
+    cargo
+    rustc
+    gcc
+    pkg-config
   ];
 }
