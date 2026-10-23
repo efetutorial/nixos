@@ -4,6 +4,7 @@
   xdg.icons.enable = true;
 
   time.timeZone = "Europe/Istanbul";
+programs.nix-ld.enable = true;
 
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {

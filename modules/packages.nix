@@ -71,14 +71,11 @@ in
     emacsPackages.kdeconnect
     figlet
     antigravity-ide
-    exodus
     kdePackages.kdeconnect-kde
     termius
     neovim
-    inputs.concord.packages.${system}.default
     librewolf
     code
-    inputs.windscribe.packages.${system}.default
     lm_sensors
     tigervnc
     toilet
@@ -94,7 +91,6 @@ in
     obsidian
     gamescope
     yazi
-    llama-cpp-cuda
     android-tools
     spotify-player
     nvtopPackages.nvidia
@@ -107,5 +103,13 @@ in
     rustc
     gcc
     pkg-config
+    osu-lazer-bin
+    telegram-desktop
+    recaf-launcher
+    mangohud
+    kdiskmark
+    qdiskinfo
+    lunar-client
+    audacity
   ];
 }

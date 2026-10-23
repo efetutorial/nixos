@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  environment.etc."xdg/kitty/kitty.conf".text = ''
+  xdg.configFile."kitty/kitty.conf".text = ''
     shell /run/current-system/sw/bin/fish
     font_family monospace
     font_size 11.0
@@ -38,5 +38,10 @@
     mouse_hide_wait 0
     scrollback_lines 100000
     strip_trailing_spaces always
+    include current-theme.conf
   '';
+
+  xdg.configFile."kitty/theme.conf".source = ../../home/meow/kitty-theme.conf;
+  xdg.configFile."kitty/current-theme.conf".source = ../../home/meow/kitty-theme.conf;
+  xdg.configFile."kitty/current-theme.conf".force = true;
 }

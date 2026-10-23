@@ -80,6 +80,7 @@ input {
 // https://niri-wm.github.io/niri/Configuration:-Outputs
 // Remember to uncomment the node by removing "/-"!
 output "DP-3" {
+    focus-at-startup
     mode "2560x1440@240.001"
     scale 1
     transform "normal"
@@ -159,8 +160,7 @@ layout {
 // This line starts waybar, a commonly used bar for Wayland compositors.
 spawn-at-startup "waybar"
 spawn-at-startup "gsr-ui" "launch-hide"
-spawn-at-startup "awww-daemon" "-l" "bottom"
-spawn-sh-at-startup "sleep 1; awww restore || true"
+spawn-at-startup "/etc/niri/scripts/set-wallpaper"
 spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
 spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
 
@@ -180,6 +180,12 @@ cursor {
     hide-after-inactive-ms 5000
 }
 
+gestures {
+    hot-corners {
+        off
+    }
+}
+
 overview {
     backdrop-color "#1E1E2E"
     workspace-shadow {
@@ -188,7 +194,7 @@ overview {
 }
 
 layer-rule {
-    match namespace="^awww-daemon$"
+    match namespace="^wallpaper$"
     place-within-backdrop true
 }
 
@@ -247,6 +253,10 @@ animations {
 // Find more information on the wiki:
 // https://niri-wm.github.io/niri/Configuration:-Window-Rules
 
+window-rule {
+    open-on-output "DP-3"
+}
+
 // Work around WezTerm's initial configure bug
 // by setting an empty default-column-width.
 window-rule {
@@ -276,11 +286,19 @@ window-rule {
     opacity 0.9
 }
 
-// XWayland Minecraft ignores prefer-no-csd and draws a large title bar.
-// Opening the game fullscreen removes that decoration completely.
 window-rule {
-    match title=r#"^Minecraft(?: .*)?$"#
+    match title=r#"^Minecraft(?:\*)?(?: .*)?$"#
+    open-on-output "DP-3"
     open-fullscreen true
+}
+
+window-rule {
+    match app-id=r#"^Minecraft 1\.12\.2$"#
+    open-fullscreen false
+    open-maximized false
+    open-floating true
+    default-column-width { fixed 1280; }
+    default-window-height { fixed 720; }
 }
 
 // Example: block out two password managers from screen capture.
@@ -353,8 +371,7 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
-    // You can also move the mouse into the top-left hot corner,
-    // or do a four-finger swipe up on a touchpad.
+    // You can also do a four-finger swipe up on a touchpad.
     Mod+O repeat=false { toggle-overview; }
 
     Mod+Tab { focus-workspace-previous; }
@@ -581,7 +598,7 @@ binds {
     // Mod+Space       { switch-layout "next"; }
     // Mod+Shift+Space { switch-layout "prev"; }
 
-    Print { screenshot; }
+    Print hotkey-overlay-title="Screenshot screen and copy" { screenshot-screen show-pointer=false; }
     Mod+Shift+S { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
