@@ -15,8 +15,8 @@
     ./modules/users.nix
     ./modules/packages.nix
     ./modules/programs.nix
+    ./modules/home-manager.nix
     ./modules/desktop/fish.nix
-    ./modules/desktop/kitty.nix
     ./modules/desktop/niri
     ./modules/desktop/apps.nix
     ./modules/desktop/nvim.nix
