@@ -1,6 +1,18 @@
 { pkgs, ... }:
 
 {
+  services.flatpak = {
+    enable = true;
+    remotes = [
+      {
+        name = "flathub";
+        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+      }
+    ];
+    packages = [ "org.vinegarhq.Sober" ];
+    uninstallUnmanaged = false;
+  };
+
   environment.etc."xdg/dolphinrc".source = ./dolphin/dolphinrc;
 
   environment.etc."xdg/bat/config".text = ''

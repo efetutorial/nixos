@@ -11,15 +11,17 @@
 
     nixpkgs-gsr.url = "github:NixOS/nixpkgs/b18a4b9";
 
+    nur.url = "github:nix-community/NUR";
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
+
+    nixpkgs-audacity.url = "github:NixOS/nixpkgs/7fd4004d0511991fff3a0524856a9be09e28c5f0";
+
     areofyl-fetch = {
       url = "github:areofyl/fetch";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    twintaillauncher = {
-      url = "github:axioncs/twintaillauncher-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -35,6 +37,8 @@
         specialArgs = { inherit inputs; };
         modules = [
           inputs.home-manager.nixosModules.home-manager
+          inputs.nur.modules.nixos.default
+          inputs.nix-flatpak.nixosModules.nix-flatpak
           {
             system.configurationRevision = self.rev or self.dirtyRev or null;
           }
