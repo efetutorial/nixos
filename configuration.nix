@@ -1,7 +1,25 @@
 { pkgs, ... }:
 
 {
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest.extend (
+    final: prev:
+    let
+      # Work around https://github.com/NixOS/nixpkgs/issues/575192 until fixed upstream.
+      # These packages copy modules without Kbuild's signing/install step.
+      withModuleCertificates =
+        package:
+        package.overrideAttrs (old: {
+          postFixup = (old.postFixup or "") + ''
+            find "$out/lib/modules" -type f -name '*.ko' \
+              -exec ${pkgs.lib.getExe pkgs.kmodigest} {} \;
+          '';
+        });
+    in
+    {
+      openrazer = withModuleCertificates prev.openrazer;
+      vmware = withModuleCertificates prev.vmware;
+    }
+  );
 
   imports = [
     ./hardware-configuration.nix

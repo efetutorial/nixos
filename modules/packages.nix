@@ -2,6 +2,21 @@
 
 let
   system = pkgs.stdenv.hostPlatform.system;
+
+  # PTB 1.0.224+ native modüllerin gerçek yolunun modül dizini içinde olmasını
+  # istiyor; nixpkgs /nix/store'a symlink verdiği için açılmıyor. Kopyala.
+  discord-ptb-fixed =
+    let
+      unwrapped = pkgs.discord-ptb.unwrappedDiscord;
+    in
+    pkgs.discord-ptb.override {
+      unwrappedDiscord = unwrapped.overrideAttrs (old: {
+        stageModules = pkgs.writeShellScript "discord-stage-modules" (
+          builtins.replaceStrings [ "ln -sn " ] [ "cp -rL --no-preserve=mode " ]
+            (builtins.readFile old.stageModules)
+        );
+      });
+    };
 in
 
 {
@@ -47,7 +62,6 @@ in
     gh
     prismlauncher
     heroic
-    inputs.twintaillauncher.packages.${system}.default
     obs-studio
     polychromatic
     spotify
@@ -82,7 +96,7 @@ in
     cowsay
     kdePackages.ark
     openrgb
-    discord-ptb
+    discord-ptb-fixed
     btop
     cemu
     joycond-cemuhook
@@ -103,13 +117,14 @@ in
     rustc
     gcc
     pkg-config
-    osu-lazer-bin
     telegram-desktop
     recaf-launcher
     mangohud
     kdiskmark
     qdiskinfo
     lunar-client
-    audacity
+    inputs.nixpkgs-audacity.legacyPackages.${system}.audacity
+    osu-lazer-bin
+    claude-code
   ];
 }

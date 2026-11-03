@@ -1,12 +1,71 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
+let
+  sunshineHome = config.users.users.meow.home;
+in
 {
   services.sunshine = {
     enable = true;
     package = pkgs.sunshine.override { cudaSupport = true; };
-    autoStart = true;
-    capSysAdmin = true;
+    autoStart = false;
+    capSysAdmin = false;
     openFirewall = false;
+  };
+
+  # Keep the user runtime directory and PipeWire available before login.
+  users.users.meow.linger = true;
+
+  # Run a single instance independently of the desktop session and its lifetime.
+  systemd.user.services.sunshine.enable = lib.mkForce false;
+  systemd.services.sunshine = {
+    description = "Sunshine streaming at the login screen and desktop";
+    wantedBy = [ "graphical.target" ];
+    wants = [
+      "network-online.target"
+      "wg-quick-wg0.service"
+      "linger-users.service"
+    ];
+    after = [
+      "network-online.target"
+      "wg-quick-wg0.service"
+      "linger-users.service"
+      "display-manager.service"
+    ];
+    startLimitIntervalSec = 0;
+
+    environment = {
+      HOME = sunshineHome;
+      XDG_CONFIG_HOME = "${sunshineHome}/.config";
+      QT_QPA_PLATFORM = "offscreen";
+    };
+    path = [ pkgs.coreutils ];
+    script = ''
+      export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+      export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+      export PATH="$HOME/.nix-profile/bin:/etc/profiles/per-user/meow/bin:/run/current-system/sw/bin:$PATH"
+      test -d "$XDG_RUNTIME_DIR"
+      exec ${lib.getExe config.services.sunshine.package} \
+        ${lib.escapeShellArg "${sunshineHome}/.config/sunshine/sunshine.conf"} \
+        capture=kms encoder=nvenc system_tray=disabled
+    '';
+    serviceConfig = {
+      User = "meow";
+      WorkingDirectory = sunshineHome;
+      SupplementaryGroups = [
+        "video"
+        "render"
+        "uinput"
+      ];
+      AmbientCapabilities = [ "CAP_SYS_ADMIN" ];
+      CapabilityBoundingSet = [ "CAP_SYS_ADMIN" ];
+      Restart = "always";
+      RestartSec = "5s";
+    };
   };
 
   networking.firewall.interfaces.wg0 = {
