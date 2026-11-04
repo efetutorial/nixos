@@ -1,0 +1,67 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 28,
+  "spacing": 0,
+  "modules-left": ["niri/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["mpris", "tray", "custom/bluetooth", "custom/nightlight", "pulseaudio", "cpu", "memory"],
+  "niri/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "default": "󰄰",
+      "active": "󰄯",
+      "focused": "󰄯",
+      "urgent": "󰀦"
+    }
+  },
+  "mpris": {
+    "format": "{title}",
+    "format-paused": "{title}",
+    "format-stopped": "{title}",
+    "title-len": 34,
+    "artist-len": 24,
+    "tooltip-format": "{artist}  •  {album}",
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "on-click-middle": "playerctl previous"
+  },
+  "custom/bluetooth": {
+    "exec": "/etc/niri/scripts/bluetooth-status",
+    "return-type": "json",
+    "interval": 5,
+    "signal": 8,
+    "on-click": "/etc/niri/scripts/bluetooth-menu"
+  },
+  "custom/nightlight": {
+    "exec": "/etc/niri/scripts/nightlight",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "/etc/niri/scripts/nightlight toggle"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 7
+  },
+  "clock": {
+    "format": "{:%d.%m.%Y  %H:%M}",
+    "format-alt": "{:%A, %d %B %Y  %H:%M:%S}",
+    "tooltip-format": "<big>{:%Y %B}</big>\\n<tt><small>{calendar}</small></tt>"
+  },
+  "cpu": {
+    "format": "  {usage}%",
+    "tooltip-format": "CPU usage: {usage}%",
+    "states": {"warning": 70, "critical": 90}
+  },
+  "memory": {
+    "format": "  {}%",
+    "tooltip-format": "Memory usage: {}%",
+    "states": {"warning": 70, "critical": 90}
+  },
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "",
+    "format-icons": ["", "", ""],
+    "on-click": "pavucontrol"
+  }
+}

@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  imports = [ ../../modules/desktop/kitty.nix ];
+  imports = [ ./kitty.nix ];
 
   home.username = "meow";
   home.homeDirectory = "/home/meow";

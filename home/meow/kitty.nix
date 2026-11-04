@@ -41,7 +41,7 @@
     include current-theme.conf
   '';
 
-  xdg.configFile."kitty/theme.conf".source = ../../home/meow/kitty-theme.conf;
-  xdg.configFile."kitty/current-theme.conf".source = ../../home/meow/kitty-theme.conf;
+  xdg.configFile."kitty/theme.conf".source = ./kitty-theme.conf;
+  xdg.configFile."kitty/current-theme.conf".source = ./kitty-theme.conf;
   xdg.configFile."kitty/current-theme.conf".force = true;
 }

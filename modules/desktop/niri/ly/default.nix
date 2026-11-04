@@ -40,10 +40,22 @@ in
 
   console.font = "${pkgs.terminus_font}/share/consolefonts/ter-v32n.psf.gz";
   console.colors = [
-    "000000" "cc6666" "b5bd68" "f0c674"
-    "808080" "b294bb" "8abeb7" "d6d6d6"
-    "3a3a3a" "d54e53" "b9ca4a" "e7c547"
-    "aaaaaa" "c397d8" "70c0b1" "ffffff"
+    "000000"
+    "cc6666"
+    "b5bd68"
+    "f0c674"
+    "808080"
+    "b294bb"
+    "8abeb7"
+    "d6d6d6"
+    "3a3a3a"
+    "d54e53"
+    "b9ca4a"
+    "e7c547"
+    "aaaaaa"
+    "c397d8"
+    "70c0b1"
+    "ffffff"
   ];
 
   boot.kernelParams = [ "video=HDMI-A-1:d" ];
