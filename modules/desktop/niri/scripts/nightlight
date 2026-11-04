@@ -1,0 +1,16 @@
+#!/bin/sh
+# Waybar module: prints gammastep state as JSON, "toggle" flips it.
+
+if [ "${1:-status}" = "toggle" ]; then
+  if systemctl --user is-active --quiet gammastep.service; then
+    systemctl --user stop gammastep.service
+  else
+    systemctl --user start gammastep.service
+  fi
+fi
+
+if systemctl --user is-active --quiet gammastep.service; then
+  printf '{"text":"","class":"on","tooltip":"Sari isik filtresi acik"}\n'
+else
+  printf '{"text":"","class":"off","tooltip":"Sari isik filtresi kapali"}\n'
+fi

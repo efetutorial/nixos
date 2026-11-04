@@ -1,0 +1,131 @@
+@define-color bar rgba(24, 24, 24, 0.96);
+@define-color surface #282828;
+@define-color foreground #ebdbb2;
+@define-color muted #928374;
+@define-color accent #f2a6d7;
+@define-color blue #7ebae4;
+@define-color yellow #fabd2f;
+@define-color red #fb4934;
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: sans-serif;
+  font-size: 12px;
+  min-height: 0;
+}
+
+window#waybar {
+  background: @bar;
+  color: @foreground;
+}
+
+tooltip {
+  background: @surface;
+  color: @foreground;
+}
+
+#workspaces,
+#mpris,
+#clock {
+  background: transparent;
+}
+
+#workspaces button {
+  color: @muted;
+  background: transparent;
+  padding: 0 8px;
+  border-bottom: 2px solid transparent;
+}
+
+#workspaces button:hover {
+  color: @foreground;
+  background: transparent;
+}
+
+#workspaces button.active,
+#workspaces button.focused {
+  color: @foreground;
+  background: transparent;
+  border-bottom-color: @accent;
+}
+
+#workspaces button.urgent {
+  color: @yellow;
+  background: transparent;
+  border-bottom-color: @yellow;
+}
+
+#mpris {
+  color: @foreground;
+  padding: 0 10px;
+}
+
+#mpris.paused,
+#mpris.stopped {
+  color: @muted;
+}
+
+#tray {
+  padding: 0 7px;
+  margin-right: 4px;
+}
+
+#clock {
+  padding: 0 10px;
+  font-weight: 600;
+}
+
+#custom-bluetooth,
+#custom-nightlight,
+#pulseaudio,
+#cpu,
+#memory {
+  background: transparent;
+  padding: 0 7px;
+}
+
+#custom-bluetooth {
+  color: @muted;
+  font-size: 15px;
+}
+
+#custom-bluetooth.connected {
+  color: @blue;
+}
+
+#custom-bluetooth.off {
+  color: #665c54;
+}
+
+#custom-nightlight {
+  color: @muted;
+  font-size: 14px;
+}
+
+#custom-nightlight.on {
+  color: @yellow;
+}
+
+#custom-nightlight.off {
+  color: @muted;
+}
+
+#cpu {
+  color: @muted;
+  margin-left: 6px;
+}
+
+#memory {
+  color: @muted;
+}
+
+#cpu.warning,
+#memory.warning {
+  color: @yellow;
+}
+
+#cpu.critical,
+#memory.critical {
+  color: @red;
+}

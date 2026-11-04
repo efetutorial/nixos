@@ -1,0 +1,39 @@
+configuration {
+  modi: "drun";
+  show-icons: true;
+  kb-primary-paste: "";
+  kb-secondary-paste: "";
+  kb-cancel: "Escape,Control+g,Control+bracketleft,Super+v,Super+V,Control+v,Control+V";
+}
+
+* {
+  bg: #1d2021f2;
+  bg-alt: #282828;
+  fg: #ebdbb2;
+  muted: #928374;
+  accent: #F2A6D7;
+  selected: #3c3836;
+  border: #665c54;
+  font: "sans-serif 13";
+}
+
+window {
+  width: 32%;
+  location: center;
+  anchor: center;
+  background-color: @bg;
+  border: 2px;
+  border-color: @border;
+  border-radius: 10px;
+  padding: 12px;
+}
+mainbox { background-color: transparent; children: [ "inputbar", "listview" ]; spacing: 10px; }
+inputbar { background-color: @bg-alt; text-color: @fg; border-radius: 7px; padding: 8px 10px; children: [ "entry" ]; }
+entry { text-color: @fg; placeholder: "Search clipboard..."; placeholder-color: @muted; }
+listview { background-color: transparent; lines: 5; columns: 1; fixed-height: false; }
+element { background-color: transparent; text-color: @fg; border-radius: 7px; padding: 8px; spacing: 10px; }
+element normal.normal { background-color: transparent; text-color: @fg; }
+element alternate.normal { background-color: transparent; text-color: @fg; }
+element selected.normal { background-color: @selected; text-color: @fg; }
+element-text { background-color: transparent; text-color: inherit; vertical-align: 0.5; }
+element-icon { background-color: transparent; size: 88px; vertical-align: 0.5; }

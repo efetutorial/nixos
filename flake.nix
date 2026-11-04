@@ -9,19 +9,20 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Pinned nixpkgs for gpu-screen-recorder.
     nixpkgs-gsr.url = "github:NixOS/nixpkgs/b18a4b9";
 
     nur.url = "github:nix-community/NUR";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
 
+    # Pinned nixpkgs for audacity and the patchelf used to build VMware.
     nixpkgs-audacity.url = "github:NixOS/nixpkgs/7fd4004d0511991fff3a0524856a9be09e28c5f0";
 
     areofyl-fetch = {
       url = "github:areofyl/fetch";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs =

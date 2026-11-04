@@ -13,7 +13,7 @@
     uninstallUnmanaged = false;
   };
 
-  environment.etc."xdg/dolphinrc".source = ./dolphin/dolphinrc;
+  environment.etc."xdg/dolphinrc".source = ./dolphinrc;
 
   environment.etc."xdg/bat/config".text = ''
     --plain

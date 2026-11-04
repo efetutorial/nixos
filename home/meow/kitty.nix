@@ -42,8 +42,8 @@
   '';
 
   # Preserve the current user palette, after the base terminal settings.
-  xdg.configFile."kitty/theme.conf".source = ../../home/meow/kitty-theme.conf;
-  xdg.configFile."kitty/current-theme.conf".source = ../../home/meow/kitty-theme.conf;
+  xdg.configFile."kitty/theme.conf".source = ./kitty-theme.conf;
+  xdg.configFile."kitty/current-theme.conf".source = ./kitty-theme.conf;
   # Replace the old relative theme symlink; its target and palette are backed up.
   xdg.configFile."kitty/current-theme.conf".force = true;
 }

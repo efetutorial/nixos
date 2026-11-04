@@ -5,22 +5,19 @@
   ...
 }:
 
+let
+  # patchelf 0.19.2 corrupts vmnet-natd's ELF load segments; use the older one.
+  oldPatchelf = inputs.nixpkgs-audacity.legacyPackages.${pkgs.stdenv.hostPlatform.system}.patchelf;
+in
 {
   imports = [ ./sunshine.nix ];
 
   virtualisation.vmware.host = {
     enable = true;
     package = pkgs.vmware-workstation.overrideAttrs (old: {
-      # patchelf 0.19.2 corrupts vmnet-natd's ELF load segments.
-      # Reuse the older tool from the already pinned compatibility input.
-      nativeBuildInputs = [
-        inputs.nixpkgs-audacity.legacyPackages.${pkgs.stdenv.hostPlatform.system}.patchelf
-      ]
-      ++ (old.nativeBuildInputs or [ ]);
+      nativeBuildInputs = [ oldPatchelf ] ++ (old.nativeBuildInputs or [ ]);
       preInstall = (old.preInstall or "") + ''
-        export PATH="${
-          inputs.nixpkgs-audacity.legacyPackages.${pkgs.stdenv.hostPlatform.system}.patchelf
-        }/bin:$PATH"
+        export PATH="${oldPatchelf}/bin:$PATH"
       '';
     });
   };
