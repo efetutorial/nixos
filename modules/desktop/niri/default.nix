@@ -7,10 +7,6 @@
 let
   gsrUi = pkgs.callPackage ../../../pkgs/gpu-screen-recorder-ui.nix { };
 
-  setWallpaper = pkgs.writeShellScript "set-wallpaper" ''
-    exec ${pkgs.swaybg}/bin/swaybg -i ${./wallpapers/wallhaven-xek51o.png} -m fill
-  '';
-
   script = name: {
     source = ./scripts/${name};
     mode = "0755";
@@ -37,6 +33,7 @@ in
     fuzzel
     playerctl
     rofi
+    swaybg
     waybar
     waypaper
     wl-clipboard
@@ -47,7 +44,6 @@ in
 
   environment.etc = {
     "niri/config.kdl".source = ./config.kdl;
-    "niri/scripts/set-wallpaper".source = setWallpaper;
     "niri/scripts/bluetooth-menu" = script "bluetooth-menu";
     "niri/scripts/bluetooth-status" = script "bluetooth-status";
     "niri/scripts/cliphist-menu" = script "cliphist-menu";
