@@ -5,12 +5,12 @@
     shell /run/current-system/sw/bin/fish
     font_family monospace
     font_size 11.0
-    background #1d2021
-    background_opacity 0.90
+    background #161616
+    background_opacity 0.88
     dynamic_background_opacity yes
     foreground #ebdbb2
     cursor #ebdbb2
-    cursor_text_color #1d2021
+    cursor_text_color #161616
     selection_background #504945
     selection_foreground #ebdbb2
     color0 #1d2021

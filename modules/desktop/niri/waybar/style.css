@@ -1,79 +1,102 @@
-@define-color bar rgba(24, 24, 24, 0.96);
-@define-color surface #282828;
-@define-color foreground #ebdbb2;
-@define-color muted #928374;
-@define-color accent #f2a6d7;
-@define-color blue #7ebae4;
-@define-color yellow #fabd2f;
-@define-color red #fb4934;
+@define-color bar rgba(0, 0, 0, 0.95);
+@define-color surface #111111;
+@define-color overlay #222222;
+@define-color foreground #e6e6e6;
+@define-color muted #8a8a8a;
+@define-color dim #4a4a4a;
+@define-color accent #ffffff;
+@define-color blue #8fb8de;
+@define-color yellow #e5c07b;
+@define-color red #e06c75;
 
 * {
   border: none;
   border-radius: 0;
-  font-family: sans-serif;
-  font-size: 12px;
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+  font-size: 11px;
+  font-feature-settings: "tnum";
   min-height: 0;
 }
 
 window#waybar {
   background: @bar;
   color: @foreground;
+  border-bottom: 1px solid alpha(@overlay, 0.6);
 }
 
 tooltip {
   background: @surface;
-  color: @foreground;
+  border: 1px solid @overlay;
+  border-radius: 6px;
 }
 
-#workspaces,
-#mpris,
-#clock {
-  background: transparent;
+tooltip label {
+  color: @foreground;
+  padding: 2px 4px;
+}
+
+/* Workspaces */
+
+#workspaces {
+  margin-left: 4px;
 }
 
 #workspaces button {
-  color: @muted;
+  color: @dim;
   background: transparent;
-  padding: 0 8px;
+  padding: 0 6px;
+  font-size: 12px;
   border-bottom: 2px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
 }
 
 #workspaces button:hover {
   color: @foreground;
   background: transparent;
+  box-shadow: none;
+  text-shadow: none;
 }
 
 #workspaces button.active,
 #workspaces button.focused {
-  color: @foreground;
-  background: transparent;
+  color: @accent;
   border-bottom-color: @accent;
 }
 
 #workspaces button.urgent {
   color: @yellow;
-  background: transparent;
   border-bottom-color: @yellow;
 }
 
-#mpris {
-  color: @foreground;
+/* Center */
+
+#clock {
   padding: 0 10px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
 }
 
-#mpris.paused,
-#mpris.stopped {
+/* Right side */
+
+#mpris {
+  color: @foreground;
+  padding: 0 12px;
+}
+
+#mpris.paused {
   color: @muted;
 }
 
 #tray {
-  padding: 0 7px;
-  margin-right: 4px;
+  padding: 0 10px;
 }
 
-#clock {
-  padding: 0 10px;
-  font-weight: 600;
+#controls {
+  margin-right: 8px;
+}
+
+#system {
+  margin-right: 6px;
 }
 
 #custom-bluetooth,
@@ -81,13 +104,13 @@ tooltip {
 #pulseaudio,
 #cpu,
 #memory {
-  background: transparent;
   padding: 0 7px;
+  color: @muted;
 }
 
-#custom-bluetooth {
-  color: @muted;
-  font-size: 15px;
+#custom-bluetooth,
+#custom-nightlight {
+  font-size: 12px;
 }
 
 #custom-bluetooth.connected {
@@ -95,12 +118,7 @@ tooltip {
 }
 
 #custom-bluetooth.off {
-  color: #665c54;
-}
-
-#custom-nightlight {
-  color: @muted;
-  font-size: 14px;
+  color: @dim;
 }
 
 #custom-nightlight.on {
@@ -108,16 +126,15 @@ tooltip {
 }
 
 #custom-nightlight.off {
-  color: @muted;
+  color: @dim;
 }
 
-#cpu {
-  color: @muted;
-  margin-left: 6px;
+#pulseaudio {
+  color: @foreground;
 }
 
-#memory {
-  color: @muted;
+#pulseaudio.muted {
+  color: @dim;
 }
 
 #cpu.warning,

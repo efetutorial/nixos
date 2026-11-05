@@ -7,10 +7,11 @@ if [ "${1:-status}" = "toggle" ]; then
   else
     systemctl --user start gammastep.service
   fi
+  pkill -RTMIN+9 waybar
 fi
 
 if systemctl --user is-active --quiet gammastep.service; then
-  printf '{"text":"","class":"on","tooltip":"Sari isik filtresi acik"}\n'
+  printf '{"text":"󰖔","class":"on","tooltip":"Sari isik filtresi acik"}\n'
 else
-  printf '{"text":"","class":"off","tooltip":"Sari isik filtresi kapali"}\n'
+  printf '{"text":"󰖨","class":"off","tooltip":"Sari isik filtresi kapali"}\n'
 fi

@@ -17,6 +17,7 @@
   fonts.packages = with pkgs; [
     font-awesome
     nerd-fonts.symbols-only
+    nerd-fonts.jetbrains-mono
   ];
 
   # Dark theme for Qt and GTK applications.
