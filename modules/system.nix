@@ -7,12 +7,21 @@
   console.keyMap = "trq";
 
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.overlays = [
+    (final: prev: {
+      code = prev.code.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ final.oniguruma ];
+      });
+    })
+  ];
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
 
   programs.nix-ld.enable = true;
+
+  powerManagement.cpuFreqGovernor = "performance";
 
   fonts.packages = with pkgs; [
     font-awesome

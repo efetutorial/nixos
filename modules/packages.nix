@@ -53,7 +53,6 @@ in
     unzip
     zip
     unrar
-
     git
     gh
     nodejs
@@ -64,7 +63,6 @@ in
     gcc
     pkg-config
     binutils
-    jdk21
     jdk25
     android-tools
     recaf-launcher
@@ -72,7 +70,6 @@ in
     antigravity-ide
     codex
     claude-code
-
     bind
     nmap
     traceroute
@@ -80,13 +77,11 @@ in
     tigervnc
     termius
     qbittorrent
-
     grim
     slurp
     swappy
     wf-recorder
     libnotify
-
     kitty
     kdePackages.dolphin
     kdePackages.ark
@@ -100,7 +95,6 @@ in
     kdePackages.kdeconnect-kde
     emacsPackages.kdeconnect
     haruna
-
     librewolf
     discord
     discord-ptb-fixed
@@ -113,14 +107,12 @@ in
     pavucontrol
     kdiskmark
     qdiskinfo
-
     obs-studio
     ffmpeg-full
     kdePackages.kdenlive
     frei0r
     davinci-resolve
     inputs.nixpkgs-audacity.legacyPackages.${system}.audacity
-
     prismlauncher
     lunar-client
     heroic
@@ -131,8 +123,12 @@ in
     cemu
     joycond-cemuhook
     osu-lazer-bin
-
     openrgb
     polychromatic
+    tea
+    clonehero
+    yarg
+    pcsx2
+    sbctl
   ];
 }
