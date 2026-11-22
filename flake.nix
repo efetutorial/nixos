@@ -19,11 +19,17 @@
     # Pinned nixpkgs for audacity and the patchelf used to build VMware.
     nixpkgs-audacity.url = "github:NixOS/nixpkgs/7fd4004d0511991fff3a0524856a9be09e28c5f0";
 
-    areofyl-fetch = {
-      url = "github:areofyl/fetch";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
+areofyl-fetch = {
+  url = "github:areofyl/fetch";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+
+lanzaboote = {
+  url = "github:nix-community/lanzaboote/v1.2.0";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+
+};
 
   outputs =
     inputs@{ self, nixpkgs, ... }:
@@ -40,6 +46,7 @@
           inputs.home-manager.nixosModules.home-manager
           inputs.nur.modules.nixos.default
           inputs.nix-flatpak.nixosModules.nix-flatpak
+          inputs.lanzaboote.nixosModules.lanzaboote
           {
             system.configurationRevision = self.rev or self.dirtyRev or null;
           }

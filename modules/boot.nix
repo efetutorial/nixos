@@ -1,8 +1,14 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
+  services.fwupd.enable = true;
+
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+  };
 
   boot.kernelPackages = pkgs.linuxPackages_latest.extend (
     final: prev:

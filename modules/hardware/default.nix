@@ -10,7 +10,6 @@
 
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
-    # Production branch: NVIDIA's long-term support driver.
     package = config.boot.kernelPackages.nvidiaPackages.production;
     open = true;
     modesetting.enable = true;

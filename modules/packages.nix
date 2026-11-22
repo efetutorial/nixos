@@ -26,7 +26,6 @@ in
     "/share/kstyle"
   ];
   environment.systemPackages = with pkgs; [
-    # Shell & CLI
     atuin
     bat
     bfs
@@ -54,8 +53,6 @@ in
     unzip
     zip
     unrar
-
-    # Development
     git
     gh
     nodejs
@@ -66,7 +63,6 @@ in
     gcc
     pkg-config
     binutils
-    jdk21
     jdk25
     android-tools
     recaf-launcher
@@ -74,8 +70,6 @@ in
     antigravity-ide
     codex
     claude-code
-
-    # Networking & remote
     bind
     nmap
     traceroute
@@ -83,15 +77,11 @@ in
     tigervnc
     termius
     qbittorrent
-
-    # Wayland screenshot & recording
     grim
     slurp
     swappy
     wf-recorder
     libnotify
-
-    # KDE apps & integration
     kitty
     kdePackages.dolphin
     kdePackages.ark
@@ -105,8 +95,6 @@ in
     kdePackages.kdeconnect-kde
     emacsPackages.kdeconnect
     haruna
-
-    # Desktop apps
     librewolf
     discord
     discord-ptb-fixed
@@ -119,16 +107,12 @@ in
     pavucontrol
     kdiskmark
     qdiskinfo
-
-    # Media & creative
     obs-studio
     ffmpeg-full
     kdePackages.kdenlive
     frei0r
     davinci-resolve
     inputs.nixpkgs-audacity.legacyPackages.${system}.audacity
-
-    # Gaming
     prismlauncher
     lunar-client
     heroic
@@ -139,9 +123,12 @@ in
     cemu
     joycond-cemuhook
     osu-lazer-bin
-
-    # Hardware
     openrgb
     polychromatic
+    tea
+    clonehero
+    yarg
+    pcsx2
+    sbctl
   ];
 }

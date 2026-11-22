@@ -3,13 +3,37 @@
 {
   programs.steam.enable = true;
 
+  programs.gamemode = {
+    enable = true;
+    settings.general.renice = 10;
+  };
+  users.users.meow.extraGroups = [ "gamemode" ];
+  security.pam.loginLimits = [
+    {
+      domain = "meow";
+      type = "-";
+      item = "nice";
+      value = "-10";
+    }
+  ];
+
   programs.firefox = {
     enable = true;
     preferences = {
       "ui.systemUsesDarkTheme" = 1;
       "browser.theme.content-theme" = 0;
       "layout.css.prefers-color-scheme.content-override" = 0;
+      "media.ffmpeg.vaapi.enabled" = true;
+      "media.hardware-video-decoding.force-enabled" = true;
+      "media.rdd-ffmpeg.enabled" = true;
+      "widget.dmabuf.force-enabled" = true;
     };
+  };
+
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "nvidia";
+    NVD_BACKEND = "direct";
+    MOZ_DISABLE_RDD_SANDBOX = "1";
   };
 
   xdg.mime.defaultApplications = {
