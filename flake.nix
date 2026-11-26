@@ -17,22 +17,22 @@
 
     nixpkgs-audacity.url = "github:NixOS/nixpkgs/7fd4004d0511991fff3a0524856a9be09e28c5f0";
 
-helium = {
-  url = "github:schembriaiden/helium-browser-nix-flake";
-  inputs.nixpkgs.follows = "nixpkgs";
-};
+    helium = {
+      url = "github:schembriaiden/helium-browser-nix-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-areofyl-fetch = {
-  url = "github:areofyl/fetch";
-  inputs.nixpkgs.follows = "nixpkgs";
-};
+    areofyl-fetch = {
+      url = "github:areofyl/fetch";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-lanzaboote = {
-  url = "github:nix-community/lanzaboote/v1.2.0";
-  inputs.nixpkgs.follows = "nixpkgs";
-};
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
-};
+  };
 
   outputs =
     inputs@{ self, nixpkgs, ... }:

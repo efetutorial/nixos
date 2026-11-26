@@ -1,5 +1,5 @@
-@define-color accent_color #eabac6;
-@define-color accent_bg_color #eabac6;
+@define-color accent_color #ececee;
+@define-color accent_bg_color #ececee;
 @define-color accent_fg_color #1c1c1e;
 
 @define-color window_bg_color #1c1c1e;
@@ -31,8 +31,8 @@
 @define-color error_color #E2AAAE;
 
 :root {
-  --accent-color: #eabac6;
-  --accent-bg-color: #eabac6;
+  --accent-color: #ececee;
+  --accent-bg-color: #ececee;
   --accent-fg-color: #1c1c1e;
   --window-bg-color: #1c1c1e;
   --window-fg-color: #ececee;

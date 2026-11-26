@@ -11,7 +11,7 @@ configuration {
   bg-alt: #232326;
   fg: #ececee;
   muted: #9a9aa2;
-  accent: #eabac6;
+  accent: #ffffff;
   selected: #34343a;
   border: #ffffff26;
   font: "Inter 13";
