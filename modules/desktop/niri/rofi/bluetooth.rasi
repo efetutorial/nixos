@@ -1,19 +1,20 @@
 configuration {
   modi: "drun";
   show-icons: true;
+  icon-theme: "Papirus-Dark";
   display-drun: "";
   drun-display-format: "{name}";
 }
 
 * {
-  bg: #1d2021f2;
-  bg-alt: #282828;
-  fg: #ebdbb2;
-  muted: #928374;
-  accent: #F2A6D7;
-  selected: #3c3836;
-  border: #665c54;
-  font: "sans-serif 14";
+  bg: #1c1c1ef0;
+  bg-alt: #232326;
+  fg: #ececee;
+  muted: #9a9aa2;
+  accent: #eabac6;
+  selected: #34343a;
+  border: #ffffff26;
+  font: "Inter 13";
 }
 
 window {
@@ -21,7 +22,7 @@ window {
   location: center;
   anchor: center;
   background-color: @bg;
-  border: 2px;
+  border: 1px;
   border-color: @border;
   border-radius: 12px;
   padding: 14px;
@@ -35,6 +36,6 @@ listview { background-color: transparent; lines: 8; columns: 1; fixed-height: fa
 element { background-color: transparent; text-color: @fg; border-radius: 8px; padding: 8px; spacing: 10px; }
 element normal.normal { background-color: transparent; text-color: @fg; }
 element alternate.normal { background-color: transparent; text-color: @fg; }
-element selected.normal { background-color: @selected; text-color: @fg; }
+element selected.normal { background-color: @selected; text-color: @accent; }
 element-text { background-color: transparent; text-color: inherit; vertical-align: 0.5; }
 element-icon { background-color: transparent; size: 28px; vertical-align: 0.5; }

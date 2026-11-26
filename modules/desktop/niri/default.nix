@@ -30,10 +30,11 @@ in
     brightnessctl
     cliphist
     durdraw
-    fuzzel
+    mako
     playerctl
     rofi
     swaybg
+    swayosd
     waybar
     waypaper
     wl-clipboard
@@ -41,6 +42,7 @@ in
     gsrUi
   ];
   environment.pathsToLink = [ "/share/icons" ];
+  services.dbus.packages = [ pkgs.mako ];
 
   environment.etc = {
     "niri/config.kdl".source = ./config.kdl;
@@ -51,6 +53,7 @@ in
 
     "xdg/waybar/config.jsonc".source = ./waybar/config.jsonc;
     "xdg/waybar/style.css".source = ./waybar/style.css;
+    "xdg/swayosd/style.css".source = ./swayosd.css;
     "xdg/rofi/config.rasi".source = ./rofi/config.rasi;
     "xdg/rofi/clipboard.rasi".source = ./rofi/clipboard.rasi;
     "xdg/rofi/bluetooth.rasi".source = ./rofi/bluetooth.rasi;

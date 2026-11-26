@@ -3,8 +3,20 @@
 {
   xdg.configFile."kitty/kitty.conf".text = ''
     shell /run/current-system/sw/bin/fish
-    font_family monospace
-    font_size 11.0
+    font_family JetBrainsMono Nerd Font
+    font_size 11.5
+    modify_font cell_height 112%
+    window_padding_width 8 12
+    hide_window_decorations yes
+    cursor_trail 3
+    cursor_trail_decay 0.08 0.25
+    cursor_blink_interval 0.6 ease-in-out
+    tab_bar_edge top
+    tab_bar_margin_height 6 4
+    tab_bar_min_tabs 2
+    tab_bar_style powerline
+    tab_powerline_style round
+    tab_title_template " {index}  {title} "
     background #161616
     background_opacity 0.88
     dynamic_background_opacity yes

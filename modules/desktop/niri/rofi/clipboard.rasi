@@ -7,14 +7,14 @@ configuration {
 }
 
 * {
-  bg: #1d2021f2;
-  bg-alt: #282828;
-  fg: #ebdbb2;
-  muted: #928374;
-  accent: #F2A6D7;
-  selected: #3c3836;
-  border: #665c54;
-  font: "sans-serif 13";
+  bg: #1c1c1ef0;
+  bg-alt: #232326;
+  fg: #ececee;
+  muted: #9a9aa2;
+  accent: #eabac6;
+  selected: #34343a;
+  border: #ffffff26;
+  font: "Inter 13";
 }
 
 window {
@@ -22,9 +22,9 @@ window {
   location: center;
   anchor: center;
   background-color: @bg;
-  border: 2px;
+  border: 1px;
   border-color: @border;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 12px;
 }
 mainbox { background-color: transparent; children: [ "inputbar", "listview" ]; spacing: 10px; }
@@ -34,6 +34,6 @@ listview { background-color: transparent; lines: 5; columns: 1; fixed-height: fa
 element { background-color: transparent; text-color: @fg; border-radius: 7px; padding: 8px; spacing: 10px; }
 element normal.normal { background-color: transparent; text-color: @fg; }
 element alternate.normal { background-color: transparent; text-color: @fg; }
-element selected.normal { background-color: @selected; text-color: @fg; }
+element selected.normal { background-color: @selected; text-color: @accent; }
 element-text { background-color: transparent; text-color: inherit; vertical-align: 0.5; }
 element-icon { background-color: transparent; size: 88px; vertical-align: 0.5; }

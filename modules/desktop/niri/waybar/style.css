@@ -1,9 +1,10 @@
-@define-color bar rgba(0, 0, 0, 0.95);
-@define-color surface #111111;
-@define-color overlay #222222;
-@define-color foreground #e6e6e6;
-@define-color muted #8a8a8a;
-@define-color dim #4a4a4a;
+/* Floating, rounded bar in Helium's dark greys. */
+@define-color bar rgba(28, 28, 30, 0.92);
+@define-color surface #232326;
+@define-color overlay #34343a;
+@define-color foreground #ececee;
+@define-color muted #9a9aa2;
+@define-color dim #5a5a62;
 @define-color accent #ffffff;
 @define-color blue #8fb8de;
 @define-color yellow #e5c07b;
@@ -12,8 +13,9 @@
 * {
   border: none;
   border-radius: 0;
-  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
-  font-size: 11px;
+  font-family: "Inter", "Symbols Nerd Font", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
   font-feature-settings: "tnum";
   min-height: 0;
 }
@@ -21,62 +23,69 @@
 window#waybar {
   background: @bar;
   color: @foreground;
-  border-bottom: 1px solid alpha(@overlay, 0.6);
+  border: 1px solid alpha(@accent, 0.06);
+  border-radius: 12px;
 }
 
 tooltip {
   background: @surface;
   border: 1px solid @overlay;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 tooltip label {
   color: @foreground;
-  padding: 2px 4px;
+  padding: 4px 6px;
 }
 
-/* Workspaces */
+/* Workspaces: drawn dots, the active one stretches into a pill */
 
 #workspaces {
-  margin-left: 4px;
+  margin: 0 6px 0 12px;
 }
 
 #workspaces button {
-  color: @dim;
-  background: transparent;
-  padding: 0 6px;
-  font-size: 12px;
-  border-bottom: 2px solid transparent;
-  transition: color 150ms ease, border-color 150ms ease;
+  min-width: 8px;
+  min-height: 8px;
+  padding: 0;
+  margin: 10px 3px;
+  font-size: 0;
+  border-radius: 999px;
+  background: @dim;
+  box-shadow: none;
+  text-shadow: none;
+  transition: min-width 200ms ease, background 200ms ease;
+}
+
+#workspaces button label {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+  font-size: 0;
 }
 
 #workspaces button:hover {
-  color: @foreground;
-  background: transparent;
-  box-shadow: none;
-  text-shadow: none;
+  background: @muted;
 }
 
 #workspaces button.active,
 #workspaces button.focused {
-  color: @accent;
-  border-bottom-color: @accent;
+  min-width: 24px;
+  background: @accent;
 }
 
 #workspaces button.urgent {
-  color: @yellow;
-  border-bottom-color: @yellow;
+  background: @yellow;
 }
 
 /* Center */
 
 #clock {
-  padding: 0 10px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
+  padding: 0 12px;
+  font-weight: 600;
 }
 
-/* Right side */
+/* Right side: grouped pills */
 
 #mpris {
   color: @foreground;
@@ -91,8 +100,16 @@ tooltip label {
   padding: 0 10px;
 }
 
+#controls,
+#system {
+  background: @surface;
+  border-radius: 8px;
+  margin: 4px 0;
+  padding: 0 4px;
+}
+
 #controls {
-  margin-right: 8px;
+  margin-right: 6px;
 }
 
 #system {
@@ -110,7 +127,7 @@ tooltip label {
 
 #custom-bluetooth,
 #custom-nightlight {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 #custom-bluetooth.connected {
