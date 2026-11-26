@@ -10,5 +10,7 @@
   programs.home-manager.enable = true;
   fonts.fontconfig.enable = false;
   xdg.enable = true;
-  xdg.configFile."fuzzel/fuzzel.ini".source = ./fuzzel.ini;
+  xdg.configFile."mako/config".source = ./mako.conf;
+  xdg.configFile."gtk-3.0/gtk.css".source = ./gtk.css;
+  xdg.configFile."gtk-4.0/gtk.css".source = ./gtk4.css;
 }

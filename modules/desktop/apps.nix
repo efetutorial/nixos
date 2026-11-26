@@ -44,7 +44,6 @@
     set main-view = date:relative id:yes author:full commit-title:yes,graph,refs,overflow=no
   '';
 
-  environment.etc."xdg/kdeglobals".source =
-    "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors";
+  environment.etc."xdg/kdeglobals".source = ./rice.colors;
 
 }
