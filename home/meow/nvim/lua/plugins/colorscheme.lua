@@ -1,4 +1,3 @@
--- No editor background: kitty's own (translucent) background shows through.
 return {
   {
     "folke/tokyonight.nvim",

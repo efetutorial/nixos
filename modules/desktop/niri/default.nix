@@ -92,7 +92,6 @@ in
     '';
   };
 
-  # GPU Screen Recorder with its overlay (Alt+Z).
   programs.gpu-screen-recorder = {
     enable = true;
     package =

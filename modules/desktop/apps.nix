@@ -44,7 +44,6 @@
     set main-view = date:relative id:yes author:full commit-title:yes,graph,refs,overflow=no
   '';
 
-  # Qt/KDE apps: Breeze Dark recoloured to the rice palette, Papirus icons.
   environment.etc."xdg/kdeglobals".source = ./rice.colors;
 
 }

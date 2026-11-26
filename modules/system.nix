@@ -35,7 +35,6 @@
     papirus-icon-theme
   ];
 
-  # Smooth, Helium-like text: Inter for UI, grayscale antialiasing with slight hinting.
   fonts.fontconfig = {
     antialias = true;
     hinting.enable = true;
@@ -51,7 +50,6 @@
     };
   };
 
-  # Dark theme for Qt and GTK applications.
   xdg.icons.enable = true;
   environment.sessionVariables.QT_QPA_PLATFORMTHEME = "kde";
   environment.sessionVariables.GTK_THEME = "adw-gtk3-dark";

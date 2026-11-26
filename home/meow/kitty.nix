@@ -31,7 +31,6 @@
     include current-theme.conf
   '';
 
-  # Preserve the current user palette, after the base terminal settings.
   xdg.configFile."kitty/theme.conf".source = ./kitty-theme.conf;
   xdg.configFile."kitty/current-theme.conf".source = ./kitty-theme.conf;
   # Replace the old relative theme symlink; its target and palette are backed up.

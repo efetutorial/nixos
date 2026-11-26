@@ -8,12 +8,10 @@
   home.stateVersion = "26.05";
 
   programs.home-manager.enable = true;
-  # This migration manages application files without changing font rendering.
   fonts.fontconfig.enable = false;
   xdg.enable = true;
   xdg.configFile."mako/config".source = ./mako.conf;
 
-  # LazyVim: config from ./nvim, tools it expects from Nix.
   programs.neovim = {
     enable = true;
     defaultEditor = true;
