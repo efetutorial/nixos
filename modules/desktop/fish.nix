@@ -12,16 +12,16 @@
       set -g fish_greeting
 
       # Syntax colours from the kitty palette.
-      set -g fish_color_normal F0DEE1
-      set -g fish_color_command eabac6
-      set -g fish_color_keyword E3B1DB
-      set -g fish_color_param F0DEE1
+      set -g fish_color_normal ececee
+      set -g fish_color_command ffffff --bold
+      set -g fish_color_keyword B4C6E1
+      set -g fish_color_param ececee
       set -g fish_color_option B4C6E1
       set -g fish_color_quote BFEB95
       set -g fish_color_escape A6E5EB
       set -g fish_color_operator A6E5EB
       set -g fish_color_redirection A6E5EB
-      set -g fish_color_end E3B1DB
+      set -g fish_color_end 9a9aa2
       set -g fish_color_error E2AAAE
       set -g fish_color_comment A08B90 --italics
       set -g fish_color_autosuggestion 5a5a62
@@ -29,10 +29,10 @@
       set -g fish_color_selection --background=34343a
       set -g fish_color_search_match --background=34343a
       set -g fish_color_cwd B4C6E1
-      set -g fish_pager_color_prefix eabac6 --bold
-      set -g fish_pager_color_completion F0DEE1
+      set -g fish_pager_color_prefix ffffff --bold
+      set -g fish_pager_color_completion ececee
       set -g fish_pager_color_description A08B90 --italics
-      set -g fish_pager_color_progress 1c1c1e --background=eabac6
+      set -g fish_pager_color_progress 1c1c1e --background=ececee
       set -g fish_pager_color_selected_background --background=34343a
 
       # Prompt: short path, git branch (* when dirty), arrow turns red after a failed command.
@@ -54,7 +54,7 @@
           if test $last_status -ne 0
               set_color E2AAAE
           else
-              set_color eabac6
+              set_color ececee
           end
           echo -n ' ❯ '
           set_color normal

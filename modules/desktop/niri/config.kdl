@@ -200,13 +200,6 @@ window-rule {
     clip-to-geometry true
 }
 
-// kitty is already translucent; don't dim it twice.
-window-rule {
-    match is-active=false
-    exclude app-id="^kitty$"
-    opacity 0.9
-}
-
 // Minecraft fullscreen on DP-3 (also hides the XWayland title bar).
 window-rule {
     match title=r#"^Minecraft(?:\*)?(?: .*)?$"#

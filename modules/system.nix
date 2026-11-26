@@ -42,7 +42,10 @@
     hinting.style = "slight";
     subpixel.rgba = "none";
     defaultFonts = {
-      sansSerif = [ "Inter" "Symbols Nerd Font" ];
+      sansSerif = [
+        "Inter"
+        "Symbols Nerd Font"
+      ];
       serif = [ "Inter" ];
       monospace = [ "JetBrainsMono Nerd Font" ];
     };

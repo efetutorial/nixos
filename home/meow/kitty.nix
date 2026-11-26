@@ -17,30 +17,8 @@
     tab_bar_style powerline
     tab_powerline_style round
     tab_title_template " {index}  {title} "
-    background #161616
-    background_opacity 0.88
+    background_opacity 0.94
     dynamic_background_opacity yes
-    foreground #ebdbb2
-    cursor #ebdbb2
-    cursor_text_color #161616
-    selection_background #504945
-    selection_foreground #ebdbb2
-    color0 #1d2021
-    color1 #cc241d
-    color2 #F2A6D7
-    color3 #d79921
-    color4 #458588
-    color5 #b16286
-    color6 #F2A6D7
-    color7 #a89984
-    color8 #928374
-    color9 #fb4934
-    color10 #F2A6D7
-    color11 #fabd2f
-    color12 #83a598
-    color13 #d3869b
-    color14 #F2A6D7
-    color15 #ebdbb2
     allow_remote_control yes
     close_on_child_death yes
     confirm_os_window_close 0

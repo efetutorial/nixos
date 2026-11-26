@@ -48,7 +48,6 @@ in
     yazi
     zsh
     vim
-    neovim
     aria2
     unzip
     zip
