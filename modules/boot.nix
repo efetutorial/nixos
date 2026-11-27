@@ -11,21 +11,6 @@
     configurationLimit = 5;
   };
 
-  boot.initrd.kernelModules = [
-    "nvidia"
-    "nvidia_modeset"
-    "nvidia_uvm"
-    "nvidia_drm"
-  ];
-  console.earlySetup = true;
-  boot.kernelParams = [
-    "video=DP-3:2560x1440@240"
-    "quiet"
-    "udev.log_level=3"
-    "systemd.show_status=auto"
-  ];
-  boot.consoleLogLevel = 3;
-
   boot.kernelPackages = pkgs.linuxPackages_latest.extend (
     final: prev:
     let

@@ -76,12 +76,10 @@ tooltip label {
   background: @yellow;
 }
 
-
 #clock {
   padding: 0 12px;
   font-weight: 600;
 }
-
 
 #mpris {
   color: @foreground;
