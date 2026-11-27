@@ -13,6 +13,10 @@
     uninstallUnmanaged = false;
   };
 
+  # GIO's http(s) support; Java's Desktop.browse (Lunar/Minecraft links) only
+  # works when GVfs reports the http scheme.
+  services.gvfs.enable = true;
+
   environment.etc."xdg/dolphinrc".source = ./dolphinrc;
 
   environment.etc."xdg/bat/config".text = ''
