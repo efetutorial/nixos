@@ -13,6 +13,8 @@
     uninstallUnmanaged = false;
   };
 
+  services.gvfs.enable = true;
+
   environment.etc."xdg/dolphinrc".source = ./dolphinrc;
 
   environment.etc."xdg/bat/config".text = ''
