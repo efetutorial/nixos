@@ -26,13 +26,9 @@ in
     "/share/kstyle"
   ];
   environment.systemPackages = with pkgs; [
-    atuin
-    bat
     bfs
     bottom
     btop
-    direnv
-    nix-direnv
     fastfetch
     hyfetch
     inputs.areofyl-fetch.packages.${system}.default
@@ -42,10 +38,8 @@ in
     file
     htop
     lm_sensors
-    nvtopPackages.nvidia
+    nvtop
     ripgrep
-    tig
-    yazi
     zsh
     vim
     aria2

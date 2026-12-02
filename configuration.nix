@@ -15,5 +15,8 @@
     ./modules/desktop
   ];
 
+  meow.desktop.primaryOutput = "DP-3";
+  meow.hardware.iriunWebcam.enable = true;
+
   system.stateVersion = "26.05";
 }

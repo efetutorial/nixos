@@ -14,13 +14,19 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+local lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json"
+local seed = vim.fn.stdpath("config") .. "/lazy-lock.json"
+if not vim.uv.fs_stat(lockfile) and vim.fn.filereadable(seed) == 1 then
+  vim.fn.writefile(vim.fn.readfile(seed), lockfile)
+end
+
 require("lazy").setup({
   spec = {
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
     { import = "lazyvim.plugins.extras.lang.nix" },
     { import = "plugins" },
   },
-  lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
+  lockfile = lockfile,
   defaults = { lazy = false, version = false },
   install = { colorscheme = { "tokyonight", "habamax" } },
   checker = { enabled = true, notify = false },

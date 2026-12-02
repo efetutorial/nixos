@@ -28,6 +28,9 @@
     mouse_hide_wait 0
     scrollback_lines 100000
     strip_trailing_spaces always
+    map ctrl+up change_font_size current +2.0
+    map ctrl+down change_font_size current -2.0
+    map ctrl+0 change_font_size current 0
     include current-theme.conf
   '';
 

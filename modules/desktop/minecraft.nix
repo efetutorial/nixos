@@ -1,12 +1,19 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
+  inherit (config.meow.desktop) primaryOutput;
+
   minecraftGlfw = (pkgs.glfw3.override { withMinecraftPatch = true; }).overrideAttrs (old: {
     pname = "glfw-minecraft-primary-dp";
     postPatch = (old.postPatch or "") + ''
       substituteInPlace src/wl_monitor.c \
         --replace-fail '_glfwInputMonitor(monitor, GLFW_CONNECTED, _GLFW_INSERT_LAST);' \
-        '_glfwInputMonitor(monitor, GLFW_CONNECTED, strcmp(monitor->name, "DP-3") == 0 ? _GLFW_INSERT_FIRST : _GLFW_INSERT_LAST);'
+        '_glfwInputMonitor(monitor, GLFW_CONNECTED, strcmp(monitor->name, "${primaryOutput}") == 0 ? _GLFW_INSERT_FIRST : _GLFW_INSERT_LAST);'
     '';
   });
 in

@@ -1,10 +1,13 @@
 {
+  config,
   inputs,
   pkgs,
   ...
 }:
 
 let
+  inherit (config.meow.desktop) primaryOutput;
+
   gsrUi = pkgs.callPackage ../../../pkgs/gpu-screen-recorder-ui.nix { };
 
   script = name: {
@@ -29,6 +32,7 @@ in
     brightnessctl
     cliphist
     durdraw
+    imagemagick
     mako
     playerctl
     rofi
@@ -44,7 +48,7 @@ in
   services.dbus.packages = [ pkgs.mako ];
 
   environment.etc = {
-    "niri/config.kdl".source = ./config.kdl;
+    "niri/config.kdl".source = pkgs.replaceVars ./config.kdl { inherit primaryOutput; };
     "niri/scripts/bluetooth-menu" = script "bluetooth-menu";
     "niri/scripts/bluetooth-status" = script "bluetooth-status";
     "niri/scripts/cliphist-menu" = script "cliphist-menu";
@@ -62,7 +66,6 @@ in
 
   systemd.user.services.gammastep = {
     description = "Display colour temperature adjustment";
-    wantedBy = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
     serviceConfig = {
@@ -72,7 +75,7 @@ in
   };
 
   systemd.user.services.niri-primary-output = {
-    description = "Set the Philips display as the primary Xwayland output";
+    description = "Set ${primaryOutput} as the primary Xwayland output";
     wantedBy = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
@@ -80,12 +83,12 @@ in
     serviceConfig.Type = "oneshot";
     script = ''
       for attempt in $(seq 1 30); do
-        if ${pkgs.xrandr}/bin/xrandr --query 2>/dev/null | ${pkgs.gnugrep}/bin/grep -q '^DP-3 connected'; then
-          exec ${pkgs.xrandr}/bin/xrandr --output DP-3 --primary
+        if ${pkgs.xrandr}/bin/xrandr --query 2>/dev/null | ${pkgs.gnugrep}/bin/grep -q '^${primaryOutput} connected'; then
+          exec ${pkgs.xrandr}/bin/xrandr --output ${primaryOutput} --primary
         fi
         sleep 1
       done
-      echo "Philips DP-3 is unavailable; keeping the default primary output."
+      echo "${primaryOutput} is unavailable; keeping the default primary output."
     '';
   };
 
