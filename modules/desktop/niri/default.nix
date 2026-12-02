@@ -11,10 +11,6 @@ let
     gpu-screen-recorder = config.programs.gpu-screen-recorder.package;
   };
 
-  script = name: {
-    source = ./scripts/${name};
-    mode = "0755";
-  };
 in
 {
   imports = [ ./ly ];
@@ -30,12 +26,12 @@ in
   environment.systemPackages = with pkgs; [
     alacritty
     bibata-cursors
-    bluez
     brightnessctl
     cliphist
     durdraw
     imagemagick
     mako
+    nwg-clipman
     playerctl
     rofi
     swaybg
@@ -51,17 +47,11 @@ in
 
   environment.etc = {
     "niri/config.kdl".source = pkgs.replaceVars ./config.kdl { inherit primaryOutput; };
-    "niri/scripts/bluetooth-menu" = script "bluetooth-menu";
-    "niri/scripts/bluetooth-status" = script "bluetooth-status";
-    "niri/scripts/cliphist-menu" = script "cliphist-menu";
-    "niri/scripts/nightlight" = script "nightlight";
 
     "xdg/waybar/config.jsonc".source = ./waybar/config.jsonc;
     "xdg/waybar/style.css".source = ./waybar/style.css;
     "xdg/swayosd/style.css".source = ./swayosd.css;
     "xdg/rofi/config.rasi".source = ./rofi/config.rasi;
-    "xdg/rofi/clipboard.rasi".source = ./rofi/clipboard.rasi;
-    "xdg/rofi/bluetooth.rasi".source = ./rofi/bluetooth.rasi;
     "xdg/hypr/hyprlock.conf".source = ./hyprlock.conf;
     "xdg/gammastep/config.ini".source = ./gammastep.ini;
   };
@@ -84,16 +74,14 @@ in
     after = [ "graphical-session.target" ];
     partOf = [ "graphical-session.target" ];
     unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
-    serviceConfig.Type = "oneshot";
-    script = ''
-      for attempt in $(seq 1 30); do
-        if ${pkgs.xrandr}/bin/xrandr --query 2>/dev/null | ${pkgs.gnugrep}/bin/grep -q '^${primaryOutput} connected'; then
-          exec ${pkgs.xrandr}/bin/xrandr --output ${primaryOutput} --primary
-        fi
-        sleep 1
-      done
-      echo "${primaryOutput} is unavailable; keeping the default primary output."
-    '';
+    startLimitIntervalSec = 60;
+    startLimitBurst = 30;
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.xrandr}/bin/xrandr --output ${primaryOutput} --primary";
+      Restart = "on-failure";
+      RestartSec = "1s";
+    };
   };
 
   programs.gpu-screen-recorder = {

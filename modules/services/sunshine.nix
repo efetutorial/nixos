@@ -2,11 +2,13 @@
   config,
   lib,
   pkgs,
+  utils,
   ...
 }:
 
 let
   sunshineHome = config.users.users.meow.home;
+  sunshineRuntime = "/run/user/${toString config.users.users.meow.uid}";
 in
 {
   services.sunshine = {
@@ -41,21 +43,30 @@ in
     environment = {
       HOME = sunshineHome;
       XDG_CONFIG_HOME = "${sunshineHome}/.config";
+      XDG_RUNTIME_DIR = sunshineRuntime;
+      DBUS_SESSION_BUS_ADDRESS = "unix:path=${sunshineRuntime}/bus";
       QT_QPA_PLATFORM = "offscreen";
     };
-    path = [ pkgs.coreutils ];
-    script = ''
-      export XDG_RUNTIME_DIR="/run/user/$(id -u)"
-      export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
-      export PATH="$HOME/.nix-profile/bin:/etc/profiles/per-user/meow/bin:/run/current-system/sw/bin:$PATH"
-      test -d "$XDG_RUNTIME_DIR"
-      exec ${lib.getExe config.services.sunshine.package} \
-        ${lib.escapeShellArg "${sunshineHome}/.config/sunshine/sunshine.conf"} \
-        capture=kms encoder=nvenc system_tray=disabled
-    '';
+    path = [
+      "${sunshineHome}/.nix-profile"
+      "/etc/profiles/per-user/meow"
+      "/run/current-system/sw"
+    ];
     serviceConfig = {
       User = "meow";
       WorkingDirectory = sunshineHome;
+      ExecStartPre = utils.escapeSystemdExecArgs [
+        "${pkgs.coreutils}/bin/test"
+        "-d"
+        sunshineRuntime
+      ];
+      ExecStart = utils.escapeSystemdExecArgs [
+        (lib.getExe config.services.sunshine.package)
+        "${sunshineHome}/.config/sunshine/sunshine.conf"
+        "capture=kms"
+        "encoder=nvenc"
+        "system_tray=disabled"
+      ];
       SupplementaryGroups = [
         "video"
         "render"

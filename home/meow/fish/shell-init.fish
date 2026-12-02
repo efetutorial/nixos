@@ -1,7 +1,3 @@
-fish_add_path "$HOME/.local/bin"
-fish_add_path "$HOME/.grok/bin"
-fish_add_path "$HOME/.opencode/bin"
-
 # Some terminals started outside Sway's process tree miss WAYLAND_DISPLAY.
 # Recover it from the user service manager so tools such as fastfetch query
 # the compositor's active mode instead of guessing from the monitor EDID.

@@ -3,6 +3,7 @@
 {
   users.users.meow = {
     isNormalUser = true;
+    uid = 1000;
     description = "meow";
     extraGroups = [
       "networkmanager"

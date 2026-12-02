@@ -111,7 +111,6 @@ tooltip label {
   margin-right: 6px;
 }
 
-#custom-bluetooth,
 #custom-nightlight,
 #pulseaudio,
 #cpu,
@@ -120,25 +119,8 @@ tooltip label {
   color: @muted;
 }
 
-#custom-bluetooth,
 #custom-nightlight {
   font-size: 13px;
-}
-
-#custom-bluetooth.connected {
-  color: @blue;
-}
-
-#custom-bluetooth.off {
-  color: @dim;
-}
-
-#custom-nightlight.on {
-  color: @yellow;
-}
-
-#custom-nightlight.off {
-  color: @dim;
 }
 
 #pulseaudio {

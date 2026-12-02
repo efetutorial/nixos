@@ -82,8 +82,8 @@ spawn-at-startup "mako"
 spawn-at-startup "swayosd-server" "--style" "/etc/xdg/swayosd/style.css"
 spawn-at-startup "gsr-ui" "launch-hide"
 spawn-sh-at-startup "swaybg -i ~/Pictures/wallpapers/Akame-wh.png -m fill"
-spawn-sh-at-startup "wl-paste --type text --watch cliphist store"
-spawn-sh-at-startup "wl-paste --type image --watch cliphist store"
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 hotkey-overlay {
     skip-at-startup
@@ -376,7 +376,7 @@ binds {
     Mod+Shift+Minus { set-window-height "-10%"; }
     Mod+Shift+Equal { set-window-height "+10%"; }
 
-    Mod+V       { spawn "/etc/niri/scripts/cliphist-menu"; }
+    Mod+V       { spawn "nwg-clipman"; }
     Mod+Ctrl+V  { toggle-window-floating; }
     Mod+Shift+V { switch-focus-between-floating-and-tiling; }
 
