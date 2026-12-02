@@ -58,11 +58,3 @@ end
 function clear --description "Clear terminal and scrollback"
     printf "\033[2J\033[3J\033[H"
 end
-
-alias ls 'eza --icons=auto --group-directories-first'
-alias ll 'eza -l --icons=auto --group-directories-first --git --time-style=relative'
-alias la 'eza -la --icons=auto --group-directories-first --git --time-style=relative'
-alias lt 'eza --tree --level=2 --icons=auto --group-directories-first'
-
-zoxide init fish | source
-atuin init fish --disable-up-arrow | source

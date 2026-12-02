@@ -1,7 +1,3 @@
-fish_add_path "$HOME/.local/bin"
-fish_add_path "$HOME/.grok/bin"
-fish_add_path "$HOME/.opencode/bin"
-
 if status is-interactive; and not set -q WAYLAND_DISPLAY
     set -l wayland_display (systemctl --user show-environment \
         | string match 'WAYLAND_DISPLAY=*' \

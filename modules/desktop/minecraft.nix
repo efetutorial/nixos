@@ -1,12 +1,12 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
 
 let
   inherit (config.meow.desktop) primaryOutput;
+  minecraftData = "${config.users.users.meow.home}/.local/share/minecraft-wayland";
 
   minecraftGlfw = (pkgs.glfw3.override { withMinecraftPatch = true; }).overrideAttrs (old: {
     pname = "glfw-minecraft-primary-dp";
@@ -20,9 +20,16 @@ in
 {
   environment.etc."minecraft-wayland/libglfw.so".source = "${minecraftGlfw}/lib/libglfw.so";
 
-  system.activationScripts.minecraftWaylandGlfw = lib.stringAfter [ "users" ] ''
-    ${pkgs.coreutils}/bin/install -d -o meow -g users /home/meow/.local/share/minecraft-wayland
-    ${pkgs.coreutils}/bin/ln -sfn ${minecraftGlfw} /home/meow/.local/share/minecraft-wayland/glfw
-    ${pkgs.coreutils}/bin/chown -h meow:users /home/meow/.local/share/minecraft-wayland/glfw
-  '';
+  systemd.tmpfiles.settings.minecraft-wayland = {
+    "${minecraftData}".d = {
+      mode = "0755";
+      user = "meow";
+      group = "users";
+    };
+    "${minecraftData}/glfw"."L+" = {
+      argument = toString minecraftGlfw;
+      user = "meow";
+      group = "users";
+    };
+  };
 }

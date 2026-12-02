@@ -11,7 +11,7 @@
   "modules-right": ["mpris", "tray", "group/controls", "group/system"],
   "group/controls": {
     "orientation": "horizontal",
-    "modules": ["custom/bluetooth", "custom/nightlight", "pulseaudio"]
+    "modules": ["custom/nightlight", "pulseaudio"]
   },
   "group/system": {
     "orientation": "horizontal",
@@ -30,19 +30,13 @@
     "on-click-right": "playerctl next",
     "on-click-middle": "playerctl previous"
   },
-  "custom/bluetooth": {
-    "exec": "/etc/niri/scripts/bluetooth-status",
-    "return-type": "json",
-    "interval": 5,
-    "signal": 8,
-    "on-click": "/etc/niri/scripts/bluetooth-menu"
-  },
   "custom/nightlight": {
-    "exec": "/etc/niri/scripts/nightlight",
-    "return-type": "json",
-    "interval": 30,
-    "signal": 9,
-    "on-click": "/etc/niri/scripts/nightlight toggle"
+    "format": "󰖨",
+    "exec": "systemctl --user show --property=ActiveState --value gammastep.service",
+    "tooltip-format": "Gece ışığı: {text}\nSol tık: Aç · Sağ tık: Kapat",
+    "interval": 5,
+    "on-click": "systemctl --user start gammastep.service",
+    "on-click-right": "systemctl --user stop gammastep.service"
   },
   "tray": {
     "icon-size": 15,

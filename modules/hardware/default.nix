@@ -16,12 +16,6 @@
     nvidiaSettings = true;
   };
 
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
-  services.blueman.enable = true;
-
   services.hardware.openrgb.enable = true;
   hardware.openrazer = {
     enable = true;

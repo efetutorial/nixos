@@ -1,13 +1,17 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   home.packages = with pkgs; [
-    atuin
     bat
     eza
     tig
     yazi
-    zoxide
+  ];
+
+  home.sessionPath = map (path: "${config.home.homeDirectory}/${path}") [
+    ".local/bin"
+    ".grok/bin"
+    ".opencode/bin"
   ];
 
   home.file.".local/bin/snvim" = {
@@ -20,6 +24,13 @@
     shellInit = builtins.readFile ./fish/shell-init.fish;
     interactiveShellInit = builtins.readFile ./fish/interactive.fish;
 
+    shellAliases = {
+      ls = "eza --icons=auto --group-directories-first";
+      ll = "eza -l --icons=auto --group-directories-first --git --time-style=relative";
+      la = "eza -la --icons=auto --group-directories-first --git --time-style=relative";
+      lt = "eza --tree --level=2 --icons=auto --group-directories-first";
+    };
+
     functions.sudo = ''
       if test "$argv[1]" = nvim
           command snvim $argv[2..-1]
@@ -27,5 +38,20 @@
           command sudo $argv
       end
     '';
+  };
+
+  programs.atuin = {
+    enable = true;
+    enableFishIntegration = true;
+    enableBashIntegration = false;
+    enableZshIntegration = false;
+    flags = [ "--disable-up-arrow" ];
+  };
+
+  programs.zoxide = {
+    enable = true;
+    enableFishIntegration = true;
+    enableBashIntegration = false;
+    enableZshIntegration = false;
   };
 }
