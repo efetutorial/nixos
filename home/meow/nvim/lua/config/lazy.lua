@@ -14,14 +14,20 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- Seed a fresh install with the tracked versions and keep Lazy's copy writable.
+local lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json"
+local seed = vim.fn.stdpath("config") .. "/lazy-lock.json"
+if not vim.uv.fs_stat(lockfile) and vim.fn.filereadable(seed) == 1 then
+  vim.fn.writefile(vim.fn.readfile(seed), lockfile)
+end
+
 require("lazy").setup({
   spec = {
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
     { import = "lazyvim.plugins.extras.lang.nix" },
     { import = "plugins" },
   },
-  -- The config directory is a read-only Nix store link, so keep the lockfile with the plugin data.
-  lockfile = vim.fn.stdpath("data") .. "/lazy-lock.json",
+  lockfile = lockfile,
   defaults = { lazy = false, version = false },
   install = { colorscheme = { "tokyonight", "habamax" } },
   checker = { enabled = true, notify = false },

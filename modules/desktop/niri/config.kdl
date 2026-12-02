@@ -25,7 +25,7 @@ input {
     focus-follows-mouse max-scroll-amount="0%"
 }
 
-output "DP-3" {
+output "@primaryOutput@" {
     focus-at-startup
     mode "2560x1440@240.001"
     scale 1
@@ -176,7 +176,7 @@ animations {
 
 // Prefer the Philips display for new windows; later rules may override.
 window-rule {
-    open-on-output "DP-3"
+    open-on-output "@primaryOutput@"
 }
 
 // WezTerm initial-configure bug workaround.
@@ -200,10 +200,10 @@ window-rule {
     clip-to-geometry true
 }
 
-// Minecraft fullscreen on DP-3 (also hides the XWayland title bar).
+// Minecraft fullscreen on the primary output (also hides the XWayland title bar).
 window-rule {
     match title=r#"^Minecraft(?:\*)?(?: .*)?$"#
-    open-on-output "DP-3"
+    open-on-output "@primaryOutput@"
     open-fullscreen true
 }
 

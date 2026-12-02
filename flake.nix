@@ -44,6 +44,18 @@
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
+      checks.${system}.niri-config =
+        let
+          host = self.nixosConfigurations.nixos;
+          niriConfig = host.config.environment.etc."niri/config.kdl".source;
+        in
+        host.pkgs.runCommand "check-niri-config"
+          { nativeBuildInputs = [ host.config.programs.niri.package ]; }
+          ''
+            niri validate --config ${niriConfig}
+            touch "$out"
+          '';
+
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs; };

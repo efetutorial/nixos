@@ -1,5 +1,7 @@
 /result
 /result-*
+/nohup.out
+/modules/networking/wg0.conf
 .agent/
 .agents/
 .codex/

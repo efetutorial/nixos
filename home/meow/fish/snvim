@@ -1,0 +1,24 @@
+#!/usr/bin/env sh
+
+if [ "${1-}" = -- ]; then
+  shift
+fi
+
+if [ "$#" -eq 0 ]; then
+  exec nvim
+fi
+
+# sudoedit rejects paths in directories the caller can write to.
+for file do
+  if [ -e "$file" ] || [ -L "$file" ]; then
+    [ -w "$file" ] && continue
+  else
+    parent=$(dirname -- "$file")
+    [ -w "$parent" ] && [ -x "$parent" ] && continue
+  fi
+
+  editor=$(command -v nvim) || exit 127
+  SUDO_EDITOR="$editor" exec sudo -e -- "$@"
+done
+
+exec nvim -- "$@"

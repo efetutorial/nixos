@@ -1,6 +1,8 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
+  inherit (config.meow.desktop) primaryOutput;
+
   lySecondaryOutput = pkgs.writeShellScript "ly-secondary-output" ''
     case "''${1:-''${PAM_TYPE:-}}" in
       open_session|detect) state=detect ;;
@@ -8,9 +10,9 @@ let
       *) exit 0 ;;
     esac
 
-    for primary in /sys/class/drm/card*-DP-3/status; do
+    for primary in /sys/class/drm/card*-${primaryOutput}/status; do
       [ -e "$primary" ] || continue
-      secondary="''${primary%-DP-3/status}-HDMI-A-1/status"
+      secondary="''${primary%-${primaryOutput}/status}-HDMI-A-1/status"
       [ -e "$secondary" ] || continue
       # Only suppress HDMI while the main display is connected.
       if [ "$state" = off ] && [ "$(cat "$primary")" != connected ]; then

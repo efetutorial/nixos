@@ -1,39 +1,57 @@
 #!/bin/sh
+# Clipboard history picker: cliphist + rofi.
+# Text rows are formatted by a single awk pass; image thumbnails are cached by
+# cliphist id, so only new images are decoded.
 if pgrep -x rofi >/dev/null 2>&1; then
   pkill -x rofi
   exit 0
 fi
 
-cache_dir="${XDG_RUNTIME_DIR:-/tmp}/cliphist-rofi"
-map_file="$cache_dir/items"
-mkdir -p "$cache_dir"
-rm -f "$cache_dir"/*.png "$map_file" 2>/dev/null
+run_dir="${XDG_RUNTIME_DIR:-/tmp}/cliphist-rofi"
+thumb_dir="${XDG_CACHE_HOME:-$HOME/.cache}/cliphist-thumbs"
+map_file="$run_dir/items"
+mkdir -p "$run_dir" "$thumb_dir"
 
 cliphist list > "$map_file"
+
+# Create thumbnails only for images that do not have one yet.
+awk -F'\t' '$2 ~ /^\[\[ ?binary data/ { print $1 }' "$map_file" | while read -r id; do
+  thumb="$thumb_dir/$id.png"
+  [ -s "$thumb" ] && continue
+  printf '%s\t\n' "$id" | cliphist decode 2>/dev/null \
+    | magick - -thumbnail '160x160^' -gravity center -extent 160x160 "png:$thumb" 2>/dev/null \
+    || rm -f "$thumb"
+done
+
 selected=$(
-  nl -ba -w1 -s '	' "$map_file" | while IFS='	' read -r idx item; do
-    preview=$(printf "%s" "$item" | cut -f2-)
-    case "$preview" in
-      "[[ binary data"*|"[binary data"*)
-        icon="$cache_dir/$idx.png"
-        printf "%s" "$item" | cliphist decode > "$icon" 2>/dev/null || rm -f "$icon"
-        if [ -s "$icon" ]; then
-          printf '%s\0icon\x1f%s\n' "$idx" "$icon"
-        else
-          printf '%s\n' "$idx"
-        fi
-        ;;
-      *)
-        printf '%s  %s\n' "$idx" "$preview"
-        ;;
-    esac
-  done | rofi -dmenu -config /etc/xdg/rofi/clipboard.rasi -p ""
+  awk -F'\t' -v dir="$thumb_dir" '
+    {
+      id = $1
+      text = substr($0, length(id) + 2)
+      if (text ~ /^\[\[ ?binary data/) {
+        meta = text
+        sub(/^\[\[ ?binary data /, "", meta)
+        sub(/ ?\]\]$/, "", meta)
+        printf "Image  ·  %s\0icon\037%s/%s.png\n", meta, dir, id
+      } else {
+        gsub(/[[:space:]]+/, " ", text)
+        sub(/^ /, "", text)
+        if (length(text) > 90) text = substr(text, 1, 90) "…"
+        printf "%s\0icon\037edit-paste\n", text
+      }
+    }' "$map_file" \
+  | rofi -dmenu -i -format i -config /etc/xdg/rofi/clipboard.rasi -p ""
 )
 
-idx=$(printf "%s" "$selected" | cut -d " " -f1)
-case "$idx" in
+case "$selected" in
   *[!0-9]*|"") exit 0 ;;
 esac
 
-item=$(sed -n "$idx p" "$map_file")
-[ -n "$item" ] && printf "%s" "$item" | cliphist decode | wl-copy
+sed -n "$((selected + 1))p" "$map_file" | cliphist decode | wl-copy
+
+# Drop thumbnails of entries that are no longer in the history.
+(
+  cd "$thumb_dir" || exit 0
+  cut -f1 "$map_file" | sed 's/$/.png/' | sort > "$run_dir/keep"
+  ls | sort | comm -23 - "$run_dir/keep" | xargs -r rm -f --
+) &
