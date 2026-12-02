@@ -1,7 +1,10 @@
 {
   lib,
   stdenv,
-  fetchgit,
+  fetchzip,
+  gpu-screen-recorder,
+  gpu-screen-recorder-notification,
+  gsettings-desktop-schemas,
   meson,
   ninja,
   pkg-config,
@@ -14,6 +17,7 @@
   libdrm,
   libglvnd,
   libpulseaudio,
+  libva,
   libxkbcommon,
   pango,
   wayland,
@@ -29,13 +33,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpu-screen-recorder-ui";
-  version = "1.13.5";
+  version = "2.0.1";
 
-  src = fetchgit {
-    url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
-    rev = "edfc70d99ba9adbce3f7e61642ac21ea1542e50f";
-    hash = "sha256-ObIN8qD+34nXZv6v6vLK3f6bezVSXqOd0xPGci52awU=";
-    fetchSubmodules = true;
+  src = fetchzip {
+    url = "https://dec05eba.com/snapshot/gpu-screen-recorder-ui.git.r846.a37ddc3.tar.gz";
+    hash = "sha256-OTWMMeCdc6GvpdRdj6TDyggL+zCMa24I3e4O0wNtfwA=";
+    stripRoot = false;
   };
 
   nativeBuildInputs = [
@@ -50,10 +53,12 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     dbus
     glib
+    gpu-screen-recorder.ffmpeg
     libcap
     libdrm
     libglvnd
     libpulseaudio
+    libva
     libxkbcommon
     pango
     wayland
@@ -76,7 +81,13 @@ stdenv.mkDerivation (finalAttrs: {
     # Prefer the narrowly-capable NixOS wrapper for Wayland global hotkeys.
     # MGL loads libGL at runtime, so it needs an explicit Nix library path.
     wrapProgram $out/bin/gsr-ui \
-      --prefix PATH : /run/wrappers/bin \
+      --prefix PATH : "/run/wrappers/bin:${
+        lib.makeBinPath [
+          gpu-screen-recorder
+          gpu-screen-recorder-notification
+        ]
+      }" \
+      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}:/run/opengl-driver/lib"
   '';
 
@@ -84,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "ShadowPlay-style overlay UI for GPU Screen Recorder";
     homepage = "https://git.dec05eba.com/gpu-screen-recorder-ui";
     license = lib.licenses.gpl3Only;
+    mainProgram = "gsr-ui";
     platforms = lib.platforms.linux;
   };
 })

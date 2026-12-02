@@ -9,9 +9,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Pinned nixpkgs for gpu-screen-recorder.
-    nixpkgs-gsr.url = "github:NixOS/nixpkgs/b18a4b9";
-
     nur.url = "github:nix-community/NUR";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
