@@ -98,6 +98,7 @@ in
     readest
     libreoffice
     pavucontrol
+    snapshot
     kdiskmark
     qdiskinfo
     obs-studio
