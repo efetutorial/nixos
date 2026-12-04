@@ -56,7 +56,7 @@ layout {
     }
 
     border {
-        width 1
+      width 1
         active-color "#ffffff26"
         inactive-color "#ffffff0d"
     }
@@ -196,7 +196,7 @@ window-rule {
 }
 
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 9
     clip-to-geometry true
 }
 
