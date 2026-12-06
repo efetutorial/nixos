@@ -9,6 +9,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    plasma-manager = {
+      url = "github:nix-community/plasma-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     nur.url = "github:nix-community/NUR";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
@@ -41,17 +47,8 @@
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
-      checks.${system}.niri-config =
-        let
-          host = self.nixosConfigurations.nixos;
-          niriConfig = host.config.environment.etc."niri/config.kdl".source;
-        in
-        host.pkgs.runCommand "check-niri-config"
-          { nativeBuildInputs = [ host.config.programs.niri.package ]; }
-          ''
-            niri validate --config ${niriConfig}
-            touch "$out"
-          '';
+      # Capture the live Plasma settings after configuring them in KDE.
+      packages.${system}.plasma-rc2nix = inputs.plasma-manager.packages.${system}.rc2nix;
 
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;

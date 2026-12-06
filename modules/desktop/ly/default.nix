@@ -24,10 +24,10 @@ let
 
 in
 {
-  # ly: console TUI display manager on tty1. Wayland sessions (niri) are
-  # discovered from the niri package's share/wayland-sessions entry.
+  # ly: console TUI display manager on tty1. Plasma's Wayland session is
+  # discovered from the session package enabled by the KDE module.
   services.displayManager.ly.enable = true;
-  services.displayManager.defaultSession = "niri";
+  services.displayManager.defaultSession = "plasma";
   services.displayManager.ly.settings = {
     animation = "dur_file";
     dur_file_path = "${./lain.dur}";
@@ -65,7 +65,7 @@ in
   ];
 
   # Exclude HDMI from the kernel's initial console layout. Restore detection
-  # before the desktop starts; its existing Niri output settings still apply.
+  # before Plasma starts so KWin can apply the user's display layout.
   boot.kernelParams = [ "video=HDMI-A-1:d" ];
   security.pam.services.ly.rules.session.secondary-output = {
     order = 10200;

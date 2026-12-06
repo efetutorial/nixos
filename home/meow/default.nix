@@ -3,9 +3,11 @@
 {
   imports = [
     ./desktop.nix
+    ./fastfetch.nix
     ./fish.nix
     ./kitty.nix
     ./neovim.nix
+    ./kde
   ];
 
   home.username = "meow";

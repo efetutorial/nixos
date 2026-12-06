@@ -6,15 +6,7 @@
 
 let
   inherit (config.meow.desktop) primaryOutput;
-
-  gsrUi = pkgs.callPackage ../../../pkgs/gpu-screen-recorder-ui.nix {
-    gpu-screen-recorder = config.programs.gpu-screen-recorder.package;
-  };
-
-in
-{
-  imports = [ ./ly ];
-
+in {
   programs.niri.enable = true;
   programs.hyprlock.enable = true;
   security.soteria.enable = true;
@@ -40,7 +32,6 @@ in
     waypaper
     wl-clipboard
     xwayland-satellite
-    gsrUi
   ];
   environment.pathsToLink = [ "/share/icons" ];
   services.dbus.packages = [ pkgs.mako ];
@@ -67,44 +58,4 @@ in
     };
   };
 
-  # Use the Niri primary display in X11 applications as well.
-  systemd.user.services.niri-primary-output = {
-    description = "Set ${primaryOutput} as the primary Xwayland output";
-    wantedBy = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-    partOf = [ "graphical-session.target" ];
-    unitConfig.ConditionEnvironment = "XDG_CURRENT_DESKTOP=niri";
-    startLimitIntervalSec = 60;
-    startLimitBurst = 30;
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.xrandr}/bin/xrandr --output ${primaryOutput} --primary";
-      Restart = "on-failure";
-      RestartSec = "1s";
-    };
-  };
-
-  programs.gpu-screen-recorder = {
-    enable = true;
-    package = pkgs.gpu-screen-recorder.overrideAttrs (previous: {
-      version = "6.2.1";
-      src = pkgs.fetchzip {
-        url = "https://dec05eba.com/snapshot/gpu-screen-recorder.git.r1564.663efa8.tar.gz";
-        hash = "sha256-W3xBAztDEoOG09oyb8ikDVOdCznVDdVfYhykyi5ayNw=";
-        stripRoot = false;
-      };
-      # Both releases use the same FFmpeg and NVENC headers and patch.
-      passthru = previous.passthru // {
-        inherit (pkgs.gpu-screen-recorder) ffmpeg;
-      };
-    });
-  };
-  # The hotkey helper needs only this capability to create its virtual keyboard
-  # on Wayland. Keep the privilege isolated from the overlay itself.
-  security.wrappers.gsr-global-hotkeys = {
-    source = "${gsrUi}/bin/gsr-global-hotkeys";
-    owner = "root";
-    group = "root";
-    capabilities = "cap_setuid+ep";
-  };
 }
