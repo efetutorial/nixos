@@ -24,7 +24,7 @@ let
 in
 {
   services.displayManager.ly.enable = true;
-  services.displayManager.defaultSession = "niri";
+  services.displayManager.defaultSession = "plasma";
   services.displayManager.ly.settings = {
     animation = "dur_file";
     dur_file_path = "${./lain.dur}";

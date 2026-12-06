@@ -15,7 +15,7 @@
 
   services.gvfs.enable = true;
 
-  environment.etc."xdg/dolphinrc".source = ./dolphinrc;
+  environment.systemPackages = [ pkgs.wl-clipboard ];
 
   environment.etc."xdg/bat/config".text = ''
     --plain
@@ -45,7 +45,5 @@
     color cursor 15 blue
     set main-view = date:relative id:yes author:full commit-title:yes,graph,refs,overflow=no
   '';
-
-  environment.etc."xdg/kdeglobals".source = ./rice.colors;
 
 }
