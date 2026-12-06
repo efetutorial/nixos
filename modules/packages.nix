@@ -125,5 +125,6 @@ in
     pcsx2
     sbctl
     inputs.helium.packages.x86_64-linux.default
+    chiaki-ng
   ];
 }
