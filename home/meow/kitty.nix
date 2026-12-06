@@ -7,7 +7,7 @@
     font_size 11.5
     modify_font cell_height 112%
     window_padding_width 8 12
-    hide_window_decorations yes
+    hide_window_decorations no
     cursor_trail 3
     cursor_trail_decay 0.08 0.25
     cursor_blink_interval 0.6 ease-in-out
@@ -17,7 +17,7 @@
     tab_bar_style powerline
     tab_powerline_style round
     tab_title_template " {index}  {title} "
-    background_opacity 0.94
+    background_opacity 0.70
     dynamic_background_opacity yes
     allow_remote_control yes
     close_on_child_death yes
@@ -32,6 +32,8 @@
     map ctrl+down change_font_size current -2.0
     map ctrl+0 change_font_size current 0
     include current-theme.conf
+    transparent_background_colors #404042 #373739
+    background_blur 1
   '';
 
   xdg.configFile."kitty/theme.conf".source = ./kitty-theme.conf;
