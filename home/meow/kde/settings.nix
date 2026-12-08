@@ -52,6 +52,11 @@
       MainWindow.MenuBar = "Disabled";
     };
 
+    kwinrc."Effect-overview" = {
+      BorderActivate = 9;
+      GridBorderActivate = 9;
+    };
+
     klipperrc.General = {
       KeepClipboardContents = true;
       SaveImages = true;
