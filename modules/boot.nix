@@ -5,13 +5,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
   services.fwupd.enable = true;
 
-  boot.plymouth.enable = true;
-  boot.consoleLogLevel = 3;
-  boot.kernelParams = [
-    "quiet"
-    "udev.log_level=3"
-  ];
-
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
