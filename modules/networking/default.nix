@@ -11,7 +11,6 @@
       "1.1.1.1"
     ];
 
-    # KDE Connect
     firewall.allowedTCPPortRanges = [
       {
         from = 1714;

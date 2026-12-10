@@ -13,11 +13,8 @@
     uninstallUnmanaged = false;
   };
 
-  # GIO's http(s) support; Java's Desktop.browse (Lunar/Minecraft links) only
-  # works when GVfs reports the http scheme.
   services.gvfs.enable = true;
 
-  # Keep wl-copy/wl-paste available under Plasma as well as other sessions.
   environment.systemPackages = [ pkgs.wl-clipboard ];
 
   environment.etc."xdg/bat/config".text = ''

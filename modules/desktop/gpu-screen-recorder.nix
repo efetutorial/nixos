@@ -17,15 +17,12 @@ in
         hash = "sha256-W3xBAztDEoOG09oyb8ikDVOdCznVDdVfYhykyi5ayNw=";
         stripRoot = false;
       };
-      # Both releases use the same FFmpeg and NVENC headers and patch.
       passthru = previous.passthru // {
         inherit (pkgs.gpu-screen-recorder) ffmpeg;
       };
     });
   };
 
-  # The hotkey helper needs only this capability to create its virtual keyboard
-  # on Wayland. Keep the privilege isolated from the overlay itself.
   security.wrappers.gsr-global-hotkeys = {
     source = "${gsrUi}/bin/gsr-global-hotkeys";
     owner = "root";

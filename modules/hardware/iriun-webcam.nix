@@ -6,8 +6,6 @@
 }:
 
 let
-  # Backport https://github.com/NixOS/nixpkgs/pull/575861 until the pin includes it.
-  # The combined kernel module tree generates its own depmod indexes.
   v4l2loopback = config.boot.kernelPackages.v4l2loopback.overrideAttrs (old: {
     installFlags = (old.installFlags or [ ]) ++ [ "DEPMOD=true" ];
   });

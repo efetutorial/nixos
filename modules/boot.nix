@@ -14,8 +14,6 @@
   boot.kernelPackages = pkgs.linuxPackages_latest.extend (
     final: prev:
     let
-      # Work around https://github.com/NixOS/nixpkgs/issues/575192 until fixed upstream.
-      # These packages copy modules without Kbuild's signing/install step.
       withModuleCertificates =
         package:
         package.overrideAttrs (old: {

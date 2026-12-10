@@ -14,7 +14,6 @@ let
       [ -e "$primary" ] || continue
       secondary="''${primary%-${primaryOutput}/status}-HDMI-A-1/status"
       [ -e "$secondary" ] || continue
-      # Only suppress HDMI while the main display is connected.
       if [ "$state" = off ] && [ "$(cat "$primary")" != connected ]; then
         state=detect
       fi
@@ -24,8 +23,6 @@ let
 
 in
 {
-  # ly: console TUI display manager on tty1. Plasma's Wayland session is
-  # discovered from the session package enabled by the KDE module.
   services.displayManager.ly.enable = true;
   services.displayManager.defaultSession = "plasma";
   services.displayManager.ly.settings = {
@@ -43,7 +40,6 @@ in
     error_fg = 16777218;
   };
 
-  # Dense monochrome ASCII shading against a pure black console background.
   console.font = "${pkgs.terminus_font}/share/consolefonts/ter-v32n.psf.gz";
   console.colors = [
     "000000"
@@ -64,8 +60,6 @@ in
     "ffffff"
   ];
 
-  # Exclude HDMI from the kernel's initial console layout. Restore detection
-  # before Plasma starts so KWin can apply the user's display layout.
   boot.kernelParams = [ "video=HDMI-A-1:d" ];
   security.pam.services.ly.rules.session.secondary-output = {
     order = 10200;

@@ -19,10 +19,8 @@ in
     openFirewall = false;
   };
 
-  # Keep the user runtime directory and PipeWire available before login.
   users.users.meow.linger = true;
 
-  # Run a single instance independently of the desktop session and its lifetime.
   systemd.user.services.sunshine.enable = lib.mkForce false;
   systemd.services.sunshine = {
     description = "Sunshine streaming at the login screen and desktop";
@@ -95,7 +93,6 @@ in
     ];
   };
 
-  # Restrict LAN access to the local IPv4 subnet; eno1 also has public IPv6.
   networking.firewall.extraCommands = ''
     iptables -w -A nixos-fw -i eno1 -s 192.168.1.0/24 -p tcp -m multiport --dports 47984,47989,47990,48010 -j nixos-fw-accept
     iptables -w -A nixos-fw -i eno1 -s 192.168.1.0/24 -p udp -m multiport --dports 47998,47999,48000,48002,48010 -j nixos-fw-accept

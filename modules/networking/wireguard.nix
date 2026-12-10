@@ -6,7 +6,6 @@
     autostart = true;
   };
 
-  # Retry if the network or the peer's DNS name is unavailable during boot.
   systemd.services.wg-quick-wg0 = {
     startLimitIntervalSec = 0;
     serviceConfig = {

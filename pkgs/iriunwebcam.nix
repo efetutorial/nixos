@@ -1,4 +1,3 @@
-# Iriun's upstream client is distributed as a Debian package.
 {
   lib,
   stdenv,

@@ -6,7 +6,6 @@
 }:
 
 let
-  # patchelf 0.19.2 corrupts vmnet-natd's ELF load segments; use the older one.
   oldPatchelf = inputs.nixpkgs-audacity.legacyPackages.${pkgs.stdenv.hostPlatform.system}.patchelf;
 in
 {

@@ -19,7 +19,6 @@
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
 
-    # Pinned nixpkgs for audacity and the patchelf used to build VMware.
     nixpkgs-audacity.url = "github:NixOS/nixpkgs/7fd4004d0511991fff3a0524856a9be09e28c5f0";
 
     helium = {
@@ -36,6 +35,10 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    discord-phoenix = {
+      url = "github:efetutorial/discord-phoenix-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
   };
 
@@ -47,7 +50,6 @@
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
 
-      # Capture the live Plasma settings after configuring them in KDE.
       packages.${system}.plasma-rc2nix = inputs.plasma-manager.packages.${system}.rc2nix;
 
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
