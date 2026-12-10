@@ -35,6 +35,26 @@
         "type": "github"
       }
     },
+    "discord-phoenix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796827097,
+        "narHash": "sha256-iuDYZngADB/5pf4jiFSZvcNMT1VJ3m7eY8FGflFvro4=",
+        "owner": "efetutorial",
+        "repo": "discord-phoenix-nix",
+        "rev": "7b777b9223449f6d9665bf6da5d3b0eacdd79aa8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "efetutorial",
+        "repo": "discord-phoenix-nix",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -268,6 +288,7 @@
     "root": {
       "inputs": {
         "areofyl-fetch": "areofyl-fetch",
+        "discord-phoenix": "discord-phoenix",
         "helium": "helium",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",

@@ -78,8 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postFixup = ''
-    # Prefer the narrowly-capable NixOS wrapper for Wayland global hotkeys.
-    # MGL loads libGL at runtime, so it needs an explicit Nix library path.
     wrapProgram $out/bin/gsr-ui \
       --prefix PATH : "/run/wrappers/bin:${
         lib.makeBinPath [

@@ -19,6 +19,17 @@
     "flakes"
   ];
 
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 14d";
+    persistent = true;
+  };
+  nix.optimise = {
+    automatic = true;
+    dates = [ "weekly" ];
+  };
+
   programs.nix-ld.enable = true;
 
   powerManagement.cpuFreqGovernor = "performance";

@@ -35,6 +35,10 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    discord-phoenix = {
+      url = "github:efetutorial/discord-phoenix-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
   };
 

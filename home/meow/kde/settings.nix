@@ -5,6 +5,15 @@
   programs.plasma.workspace.colorScheme = "MrbDark";
 
   xdg.dataFile."color-schemes/MrbDark.colors".source = ./MrbDark.colors;
+  xdg.dataFile."aurorae/themes/MrbWin".source = ./aurorae/MrbWin;
+  xdg.dataFile."plasma/desktoptheme/MrbBreeze".source = ./plasma/MrbBreeze;
+
+  programs.plasma.workspace.theme = "MrbBreeze";
+
+  programs.plasma.workspace.windowDecorations = {
+    library = "org.kde.kwin.aurorae.v2";
+    theme = "__aurorae__svg__MrbWin";
+  };
 
   xdg.configFile."autostart/gpu-screen-recorder-ui.desktop".text = ''
     [Desktop Entry]
@@ -40,8 +49,6 @@
     dolphinrc = {
       General = {
         GlobalViewProps = true;
-        Version = 202;
-        ViewPropsTimestamp = "2026,10,5,20,44,0.996";
       };
 
       "KFileDialog Settings" = {
@@ -55,6 +62,11 @@
     kwinrc."Effect-overview" = {
       BorderActivate = 9;
       GridBorderActivate = 9;
+    };
+
+    kwinrc."Effect-slide" = {
+      HorizontalGap = 10;
+      VerticalGap = 5;
     };
 
     klipperrc.General = {

@@ -1,0 +1,10 @@
+{
+    "KPlugin": {
+        "Description": "Breeze with minimized tasks drawn like background tasks",
+        "Id": "MrbBreeze",
+        "License": "LGPL",
+        "Name": "MrbBreeze",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}
