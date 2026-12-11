@@ -1,7 +1,8 @@
-{ ... }:
+{ config, ... }:
 
 {
-  programs.plasma.workspace.wallpaper = ./wallpapers/autumn.jpg;
+  home.file.".local/share/wallpapers/autumn.jpg".source = ./wallpapers/autumn.jpg;
+  programs.plasma.workspace.wallpaper = "${config.home.homeDirectory}/.local/share/wallpapers/autumn.jpg";
 
   programs.plasma.panels = [
     {
