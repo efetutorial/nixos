@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 {
   programs.plasma = {
@@ -26,7 +26,7 @@
 
     kscreenlocker = {
       autoLock = false;
-      appearance.wallpaper = ./wallpapers/autumn.jpg;
+      appearance.wallpaper = config.programs.plasma.workspace.wallpaper;
     };
 
     session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
