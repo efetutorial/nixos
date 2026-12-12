@@ -42,15 +42,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796827097,
-        "narHash": "sha256-iuDYZngADB/5pf4jiFSZvcNMT1VJ3m7eY8FGflFvro4=",
+        "lastModified": 1797067910,
+        "narHash": "sha256-qMvafkdc97loFo0fdyrM78vTLHnFD/uKxXwxDD2p7Lo=",
         "owner": "efetutorial",
         "repo": "discord-phoenix-nix",
-        "rev": "7b777b9223449f6d9665bf6da5d3b0eacdd79aa8",
+        "rev": "fa78dc55cec4f0cb1bc36dcb0222b27eb39a4c06",
         "type": "github"
       },
       "original": {
         "owner": "efetutorial",
+        "ref": "no-access-patch",
         "repo": "discord-phoenix-nix",
         "type": "github"
       }
