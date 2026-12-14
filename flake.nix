@@ -36,7 +36,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     discord-phoenix = {
-      url = "github:efetutorial/discord-phoenix-nix/no-access-patch";
+      url = "github:efetutorial/discord-phoenix-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -124,7 +124,6 @@ in
     pcsx2
     sbctl
     inputs.helium.packages.x86_64-linux.default
-    chiaki-ng
     epic-games-launcher
     (callPackage ../pkgs/claude-desktop.nix { })
   ];
