@@ -126,7 +126,5 @@ in
     inputs.helium.packages.x86_64-linux.default
     epic-games-launcher
     (callPackage ../pkgs/claude-desktop.nix { })
-    zed-editor
-    zed-discord-presence
   ];
 }

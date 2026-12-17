@@ -9,6 +9,7 @@
     ./neovim.nix
     ./hyprland
     ./quickshell.nix
+    ./zed.nix
   ];
 
   home.username = "meow";
