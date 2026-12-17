@@ -107,7 +107,7 @@ PanelWindow {
             .filter(x => x.score >= 0)
             .sort((a, b) => a.score - b.score || a.e.name.localeCompare(b.e.name))
             .slice(0, root.appLimit)
-            .map(({ e }) => ({ text: e.name, sub: e.genericName, icon: e.icon, exec: () => root.spawn([`${e.id}.desktop`]) }));
+            .map(({ e }) => ({ text: e.name, sub: e.genericName, icon: e.icon, exec: () => root.spawn(/^[A-Za-z0-9._-]+$/.test(e.id) ? [`${e.id}.desktop`] : e.command) }));
     }
 
     function activate(): void {
