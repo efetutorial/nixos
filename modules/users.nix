@@ -17,7 +17,6 @@
     useGlobalPkgs = true;
     useUserPackages = true;
     backupFileExtension = "before-home-manager-20261013";
-    sharedModules = [ inputs.plasma-manager.homeModules.plasma-manager ];
     users.meow = import ../home/meow;
   };
 }

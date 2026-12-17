@@ -7,7 +7,7 @@
     ./fish.nix
     ./kitty.nix
     ./neovim.nix
-    ./kde
+    ./hyprland
   ];
 
   home.username = "meow";

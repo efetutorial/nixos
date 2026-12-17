@@ -9,12 +9,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-
     nur.url = "github:nix-community/NUR";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
@@ -49,8 +43,6 @@
     in
     {
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-tree;
-
-      packages.${system}.plasma-rc2nix = inputs.plasma-manager.packages.${system}.rc2nix;
 
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;

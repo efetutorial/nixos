@@ -24,7 +24,7 @@ let
 in
 {
   services.displayManager.ly.enable = true;
-  services.displayManager.defaultSession = "plasma";
+  services.displayManager.defaultSession = "hyprland-uwsm";
   services.displayManager.ly.settings = {
     animation = "dur_file";
     dur_file_path = "${./lain.dur}";

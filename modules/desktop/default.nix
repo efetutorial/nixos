@@ -2,7 +2,8 @@
 
 {
   imports = [
-    ./kde
+    ./hyprland
+    ./qt
     ./ly
     ./gpu-screen-recorder.nix
     ./fish.nix
