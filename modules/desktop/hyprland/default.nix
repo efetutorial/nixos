@@ -9,6 +9,9 @@
 
   security.pam.services.hyprlock = { };
 
+  services.gnome.gnome-keyring.enable = true;
+  security.pam.services.ly.enableGnomeKeyring = true;
+
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;

@@ -22,7 +22,10 @@
   programs.fish = {
     enable = true;
     shellInit = builtins.readFile ./fish/shell-init.fish;
-    interactiveShellInit = builtins.readFile ./fish/interactive.fish;
+    interactiveShellInit = ''
+      source ${pkgs.vimPlugins.vim-moonfly-colors}/extras/moonfly.fish
+      ${builtins.readFile ./fish/interactive.fish}
+    '';
 
     shellAliases = {
       ls = "eza --icons=auto --group-directories-first";

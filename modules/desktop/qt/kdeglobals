@@ -140,6 +140,11 @@ ForegroundPositive=191,235,149
 ForegroundVisited=190,190,200
 
 [General]
+font=Terminess Nerd Font Mono,13.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Terminess Nerd Font Mono,13.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Terminess Nerd Font Mono,13.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Terminess Nerd Font Mono,13.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Terminess Nerd Font Mono,13.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 ColorScheme=Rice
 Name=Rice
 

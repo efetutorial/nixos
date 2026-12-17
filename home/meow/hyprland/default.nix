@@ -6,7 +6,7 @@
 }:
 
 let
-  wallpaper = "${config.xdg.dataHome}/wallpapers/autumn.jpg";
+  wallpaper = "${config.xdg.dataHome}/wallpapers/akame.png";
 in
 {
   wayland.windowManager.hyprland = {
@@ -18,14 +18,13 @@ in
 
     extraLuaFiles.main =
       builtins.replaceStrings
-        [ "@primaryOutput@" ]
+        [ "@primaryOutput@" "@secondaryOutput@" ]
         [
           osConfig.meow.desktop.primaryOutput
+          osConfig.meow.desktop.secondaryOutput
         ]
         (builtins.readFile ./hyprland.lua);
   };
-
-  services.hyprlauncher.enable = true;
 
   services.hyprpolkitagent.enable = true;
 
@@ -36,7 +35,7 @@ in
     saveLocation = "${config.home.homeDirectory}/Pictures/Screenshots";
   };
 
-  xdg.dataFile."wallpapers/autumn.jpg".source = ../wallpapers/autumn.jpg;
+  xdg.dataFile."wallpapers/akame.png".source = ../wallpapers/akame.png;
   services.hyprpaper = {
     enable = true;
     settings = {
@@ -68,16 +67,16 @@ in
         {
           monitor = "";
           size = "20%, 5%";
-          outline_thickness = 2;
+          outline_thickness = 1;
           inner_color = "rgba(0, 0, 0, 0.0)";
-          outer_color = "rgba(ececeeee)";
-          check_color = "rgba(9a9aa2ee)";
-          fail_color = "rgba(e06c75ee)";
-          font_color = "rgb(236, 236, 238)";
+          outer_color = "rgb(80a0ff)";
+          check_color = "rgb(8cc85f)";
+          fail_color = "rgb(ff5d5d)";
+          font_color = "rgb(bdbdbd)";
           fade_on_empty = false;
-          rounding = 15;
-          font_family = "Inter";
-          placeholder_text = "Şifre";
+          rounding = 6;
+          font_family = "Terminess Nerd Font Mono";
+          placeholder_text = "Password";
           fail_text = "$PAMFAIL";
           dots_spacing = 0.3;
           position = "0, -20";
@@ -91,16 +90,16 @@ in
           monitor = "";
           text = "$TIME";
           font_size = 90;
-          font_family = "Inter";
+          font_family = "Terminess Nerd Font Mono";
           position = "-30, 0";
           halign = "right";
           valign = "top";
         }
         {
           monitor = "";
-          text = ''cmd[update:60000] date +"%A, %d %B %Y"'';
+          text = ''cmd[update:60000] LC_TIME=C date +"%A, %d %B %Y"'';
           font_size = 25;
-          font_family = "Inter";
+          font_family = "Terminess Nerd Font Mono";
           position = "-30, -150";
           halign = "right";
           valign = "top";
@@ -132,6 +131,16 @@ in
   };
 
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+
+  home.pointerCursor = {
+    enable = true;
+    package = pkgs.kdePackages.breeze;
+    name = "breeze_cursors";
+    size = 24;
+    gtk.enable = true;
+    x11.enable = true;
+    hyprcursor.enable = true;
+  };
 
   home.packages = with pkgs; [
     hyprpicker

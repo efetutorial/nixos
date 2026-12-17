@@ -1,28 +1,5 @@
 set -g fish_greeting
 
-set -g fish_color_normal ececee
-set -g fish_color_command ffffff --bold
-set -g fish_color_keyword B4C6E1
-set -g fish_color_param ececee
-set -g fish_color_option B4C6E1
-set -g fish_color_quote BFEB95
-set -g fish_color_escape A6E5EB
-set -g fish_color_operator A6E5EB
-set -g fish_color_redirection A6E5EB
-set -g fish_color_end 9a9aa2
-set -g fish_color_error E2AAAE
-set -g fish_color_comment A08B90 --italics
-set -g fish_color_autosuggestion 5a5a62
-set -g fish_color_valid_path --underline
-set -g fish_color_selection --background=34343a
-set -g fish_color_search_match --background=34343a
-set -g fish_color_cwd B4C6E1
-set -g fish_pager_color_prefix ffffff --bold
-set -g fish_pager_color_completion ececee
-set -g fish_pager_color_description A08B90 --italics
-set -g fish_pager_color_progress 1c1c1e --background=ececee
-set -g fish_pager_color_selected_background --background=34343a
-
 set -g __fish_git_prompt_showdirtystate 1
 set -g __fish_git_prompt_char_dirtystate '*'
 set -g __fish_git_prompt_char_stagedstate '+'
@@ -30,18 +7,18 @@ set -g __fish_git_prompt_char_untrackedfiles ""
 
 function fish_prompt
     set -l last_status $status
-    set_color B4C6E1 --bold
+    set_color 80a0ff --bold
     echo -n (prompt_pwd --full-length-dirs 2)
     set_color normal
     set -l branch (fish_git_prompt '%s')
     if test -n "$branch"
-        set_color A08B90
+        set_color 949494
         echo -n "   $branch"
     end
     if test $last_status -ne 0
-        set_color E2AAAE
+        set_color ff5d5d
     else
-        set_color ececee
+        set_color bdbdbd
     end
     echo -n ' ❯ '
     set_color normal
@@ -49,7 +26,7 @@ end
 
 function fish_right_prompt
     if test $CMD_DURATION -ge 3000
-        set_color 5a5a62
+        set_color 626262
         printf '%.1fs' (math $CMD_DURATION / 1000)
         set_color normal
     end

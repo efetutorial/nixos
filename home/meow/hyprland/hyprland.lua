@@ -2,8 +2,8 @@
 ---- MONITORS ----
 ------------------
 
-hl.monitor({ output = "@primaryOutput@", mode = "highrr", position = "0x0", scale = 1 })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto-right", scale = 1 })
+hl.monitor({ output = "@primaryOutput@", mode = "2560x1440@240", position = "0x0", scale = 1 })
+hl.monitor({ output = "@secondaryOutput@", mode = "preferred", position = "auto-right", scale = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 
@@ -16,7 +16,7 @@ local function app(cmd) return "uwsm app -- " .. cmd end
 local terminal    = "kitty"
 local fileManager = "dolphin"
 local browser     = "helium"
-local menu        = "hyprlauncher"
+local function qs(target, fn) return "qs ipc call " .. target .. " " .. fn end
 
 
 -------------------
@@ -42,14 +42,14 @@ hl.env("HYPRCURSOR_SIZE", "24")
 
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 10,
+        gaps_in  = 4,
+        gaps_out = 8,
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(ececeeee)", "rgba(9a9aa2ee)"}, angle = 45 },
-            inactive_border = "rgba(3a3a3aaa)",
+            active_border   = "rgb(80a0ff)",
+            inactive_border = "rgb(323437)",
         },
 
         resize_on_border = true,
@@ -59,24 +59,18 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 6,
         rounding_power = 2,
 
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
 
         shadow = {
-            enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
+            enabled = false,
         },
 
         blur = {
-            enabled  = true,
-            size     = 3,
-            passes   = 1,
-            vibrancy = 0.1696,
+            enabled = false,
         },
     },
 
@@ -85,30 +79,18 @@ hl.config({
     },
 })
 
-hl.curve("easeOutQuint",   { type = "bezier", points = { {0.23, 1},    {0.32, 1} } })
-hl.curve("easeInOutCubic", { type = "bezier", points = { {0.65, 0.05}, {0.36, 1} } })
-hl.curve("linear",         { type = "bezier", points = { {0, 0},       {1, 1}    } })
-hl.curve("almostLinear",   { type = "bezier", points = { {0.5, 0.5},   {0.75, 1} } })
-hl.curve("quick",          { type = "bezier", points = { {0.15, 0},    {0.1, 1}  } })
-hl.curve("easy",           { type = "spring", mass = 1, stiffness = 238.1191, damping = 24.21279333 })
+hl.curve("snap", { type = "bezier", points = { {0.2, 1}, {0.3, 1} } })
 
-hl.animation({ leaf = "global",        enabled = true, speed = 10,   bezier = "default" })
-hl.animation({ leaf = "border",        enabled = true, speed = 5.39, bezier = "easeOutQuint" })
-hl.animation({ leaf = "windows",       enabled = true, speed = 4.79, spring = "easy" })
-hl.animation({ leaf = "windowsIn",     enabled = true, speed = 4.1,  spring = "easy",         style = "popin 87%" })
-hl.animation({ leaf = "windowsOut",    enabled = true, speed = 1.49, bezier = "linear",       style = "popin 87%" })
-hl.animation({ leaf = "fadeIn",        enabled = true, speed = 1.73, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeOut",       enabled = true, speed = 1.46, bezier = "almostLinear" })
-hl.animation({ leaf = "fade",          enabled = true, speed = 3.03, bezier = "quick" })
-hl.animation({ leaf = "layers",        enabled = true, speed = 3.81, bezier = "easeOutQuint" })
-hl.animation({ leaf = "layersIn",      enabled = true, speed = 4,    bezier = "easeOutQuint", style = "fade" })
-hl.animation({ leaf = "layersOut",     enabled = true, speed = 1.5,  bezier = "linear",       style = "fade" })
-hl.animation({ leaf = "fadeLayersIn",  enabled = true, speed = 1.79, bezier = "almostLinear" })
-hl.animation({ leaf = "fadeLayersOut", enabled = true, speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true, speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true, speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "zoomFactor",    enabled = true, speed = 7,    bezier = "quick" })
+hl.animation({ leaf = "global",      enabled = true,  speed = 1.5, bezier = "snap" })
+hl.animation({ leaf = "windowsIn",   enabled = true,  speed = 1.5, bezier = "snap", style = "popin 97%" })
+hl.animation({ leaf = "windowsOut",  enabled = true,  speed = 1,   bezier = "snap", style = "popin 97%" })
+hl.animation({ leaf = "windowsMove", enabled = true,  speed = 1.5, bezier = "snap" })
+hl.animation({ leaf = "fade",        enabled = true,  speed = 1.5, bezier = "snap" })
+hl.animation({ leaf = "workspaces",  enabled = true,  speed = 1.5, bezier = "snap", style = "fade" })
+hl.animation({ leaf = "border",      enabled = false })
+hl.animation({ leaf = "borderangle", enabled = false })
+hl.animation({ leaf = "layers",      enabled = false })
+hl.animation({ leaf = "zoomFactor",  enabled = false })
 
 hl.config({
     dwindle = {
@@ -131,6 +113,12 @@ hl.config({
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
+    },
+})
+
+hl.config({
+    render = {
+        cm_auto_hdr = 0,
     },
 })
 
@@ -164,19 +152,22 @@ hl.config({
 
 local mainMod = "SUPER"
 
-hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(app(terminal)))
-hl.bind(mainMod .. " + C", hl.dsp.window.close())
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("uwsm stop"))
+hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(app(terminal)))
+hl.bind(mainMod .. " + Q", hl.dsp.window.close())
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("uwsm stop"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(app(fileManager)))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(qs("launcher", "apps")))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(app(browser)))
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(app(browser)))
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "maximized" }))
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("loginctl lock-session"))
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist list | hyprlauncher --dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(qs("launcher", "clip")))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(qs("launcher", "power")))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(qs("notifs", "toggle")))
 hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a"))
 
 hl.bind("Print",                    hl.dsp.exec_cmd("hyprshot -m output -m active"))
@@ -188,15 +179,16 @@ hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
-hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
-hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
-hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
-hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. " + CTRL + left",  hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.move({ direction = "right" }))
+hl.bind(mainMod .. " + CTRL + up",    hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + CTRL + down",  hl.dsp.window.move({ direction = "down" }))
 
 for i = 1, 10 do
     local key = i % 10
     hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + CTRL + " .. key,  hl.dsp.window.move({ workspace = i }))
+    hl.bind(mainMod .. " + ALT + " .. key,   hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
@@ -222,6 +214,9 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
 
+hl.workspace_rule({ workspace = "1", monitor = "@primaryOutput@", default = true })
+hl.workspace_rule({ workspace = "2", monitor = "@secondaryOutput@", default = true })
+
 hl.window_rule({
     name  = "suppress-maximize-events",
     match = { class = ".*" },
@@ -239,6 +234,12 @@ hl.window_rule({
         pin        = false,
     },
     no_focus = true,
+})
+
+hl.layer_rule({
+    name  = "quickshell",
+    match = { namespace = "^qs-" },
+    no_anim = true,
 })
 
 hl.window_rule({

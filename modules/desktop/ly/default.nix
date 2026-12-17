@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  inherit (config.meow.desktop) primaryOutput;
+  inherit (config.meow.desktop) primaryOutput secondaryOutput;
 
   lySecondaryOutput = pkgs.writeShellScript "ly-secondary-output" ''
     case "''${1:-''${PAM_TYPE:-}}" in
@@ -12,7 +12,7 @@ let
 
     for primary in /sys/class/drm/card*-${primaryOutput}/status; do
       [ -e "$primary" ] || continue
-      secondary="''${primary%-${primaryOutput}/status}-HDMI-A-1/status"
+      secondary="''${primary%-${primaryOutput}/status}-${secondaryOutput}/status"
       [ -e "$secondary" ] || continue
       if [ "$state" = off ] && [ "$(cat "$primary")" != connected ]; then
         state=detect
@@ -60,7 +60,7 @@ in
     "ffffff"
   ];
 
-  boot.kernelParams = [ "video=HDMI-A-1:d" ];
+  boot.kernelParams = [ "video=${secondaryOutput}:d" ];
   security.pam.services.ly.rules.session.secondary-output = {
     order = 10200;
     control = "optional";

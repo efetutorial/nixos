@@ -37,8 +37,7 @@
   fonts.packages = with pkgs; [
     font-awesome
     nerd-fonts.symbols-only
-    nerd-fonts.jetbrains-mono
-    inter
+    nerd-fonts.terminess-ttf
   ];
 
   environment.systemPackages = with pkgs; [
@@ -52,12 +51,9 @@
     hinting.style = "slight";
     subpixel.rgba = "none";
     defaultFonts = {
-      sansSerif = [
-        "Inter"
-        "Symbols Nerd Font"
-      ];
-      serif = [ "Inter" ];
-      monospace = [ "JetBrainsMono Nerd Font" ];
+      sansSerif = [ "Terminess Nerd Font Mono" ];
+      serif = [ "Terminess Nerd Font Mono" ];
+      monospace = [ "Terminess Nerd Font Mono" ];
     };
   };
 
@@ -69,13 +65,13 @@
     gtk-theme-name=adw-gtk3-dark
     gtk-icon-theme-name=Papirus-Dark
     gtk-application-prefer-dark-theme=1
-    gtk-font-name=Inter 10
+    gtk-font-name=Terminess Nerd Font Mono 13.5
   '';
   environment.etc."xdg/gtk-4.0/settings.ini".text = ''
     [Settings]
     gtk-theme-name=adw-gtk3-dark
     gtk-icon-theme-name=Papirus-Dark
     gtk-application-prefer-dark-theme=1
-    gtk-font-name=Inter 10
+    gtk-font-name=Terminess Nerd Font Mono 13.5
   '';
 }
