@@ -17,7 +17,6 @@
 
   meow.desktop.primaryOutput = "DP-3";
   meow.desktop.secondaryOutput = "HDMI-A-1";
-  meow.hardware.iriunWebcam.enable = true;
 
   system.stateVersion = "26.05";
 }

@@ -3,7 +3,6 @@
 {
   boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
-  services.fwupd.enable = true;
 
   boot.lanzaboote = {
     enable = true;
@@ -19,7 +18,7 @@
         package.overrideAttrs (old: {
           postFixup = (old.postFixup or "") + ''
             find "$out/lib/modules" -type f -name '*.ko' \
-              -exec ${pkgs.lib.getExe pkgs.kmodigest} {} \;
+              -exec ${lib.getExe pkgs.kmodigest} {} \;
           '';
         });
     in

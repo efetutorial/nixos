@@ -3,10 +3,9 @@
 {
   imports = [
     ./hyprland
-    ./qt
+    ./theme
     ./ly
     ./gpu-screen-recorder.nix
-    ./fish.nix
     ./apps.nix
     ./minecraft.nix
   ];

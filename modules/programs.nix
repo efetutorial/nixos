@@ -17,6 +17,8 @@
     }
   ];
 
+  programs.kdeconnect.enable = true;
+
   programs.firefox = {
     enable = true;
     preferences = {
@@ -30,11 +32,7 @@
     };
   };
 
-  environment.sessionVariables = {
-    LIBVA_DRIVER_NAME = "nvidia";
-    NVD_BACKEND = "direct";
-    MOZ_DISABLE_RDD_SANDBOX = "1";
-  };
+  environment.sessionVariables.MOZ_DISABLE_RDD_SANDBOX = "1";
 
   xdg.mime.defaultApplications = {
     "inode/directory" = "org.kde.dolphin.desktop";

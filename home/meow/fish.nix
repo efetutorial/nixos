@@ -14,10 +14,12 @@
     ".opencode/bin"
   ];
 
-  home.file.".local/bin/snvim" = {
-    source = ./fish/snvim;
-    executable = true;
-  };
+  xdg.configFile."tig/config".text = ''
+    set line-graphics = utf-8
+    set tab-size = 4
+    color cursor 15 blue
+    set main-view = date:relative id:yes author:full commit-title:yes,graph,refs,overflow=no
+  '';
 
   programs.fish = {
     enable = true;
@@ -35,11 +37,28 @@
     };
 
     functions.sudo = ''
-      if test "$argv[1]" = nvim
-          command snvim $argv[2..-1]
-      else
+      if test "$argv[1]" != nvim
           command sudo $argv
+          return
       end
+
+      set -l files $argv[2..-1]
+      if test "$files[1]" = --
+          set -e files[1]
+      end
+
+      for file in $files
+          if test -e $file; or test -L $file
+              test -w $file; and continue
+          else
+              set -l parent (path dirname -- $file)
+              test -w $parent; and test -x $parent; and continue
+          end
+          SUDO_EDITOR=(command -s nvim) command sudo -e -- $files
+          return
+      end
+
+      command nvim -- $files
     '';
   };
 

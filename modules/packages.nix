@@ -19,10 +19,6 @@ let
 in
 
 {
-  environment.pathsToLink = [
-    "/share/color-schemes"
-    "/share/kstyle"
-  ];
   environment.systemPackages = with pkgs; [
     bfs
     bottom
@@ -74,6 +70,7 @@ in
     wf-recorder
     libnotify
     kitty
+    wl-clipboard
     kdePackages.dolphin
     kdePackages.ark
     kdePackages.kde-cli-tools
@@ -83,7 +80,6 @@ in
     kdePackages.plasma-integration
     kdePackages.ffmpegthumbs
     kdePackages.qtsvg
-    kdePackages.kdeconnect-kde
     emacsPackages.kdeconnect
     haruna
     librewolf
@@ -116,15 +112,15 @@ in
     cemu
     joycond-cemuhook
     osu-lazer-bin
-    openrgb
     polychromatic
     tea
     clonehero
     yarg
     pcsx2
     sbctl
-    inputs.helium.packages.x86_64-linux.default
+    inputs.helium.packages.${system}.default
     epic-games-launcher
     (callPackage ../pkgs/claude-desktop.nix { })
+    (callPackage ../pkgs/iriunwebcam.nix { })
   ];
 }

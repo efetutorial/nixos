@@ -1,9 +1,4 @@
-{
-  lib,
-  pkgs,
-  inputs,
-  ...
-}:
+{ pkgs, inputs, ... }:
 
 let
   oldPatchelf = inputs.nixpkgs-audacity.legacyPackages.${pkgs.stdenv.hostPlatform.system}.patchelf;
@@ -21,12 +16,5 @@ in
     });
   };
 
-  systemd.user.services.speech-dispatcher = {
-    enable = false;
-    wantedBy = lib.mkForce [ ];
-  };
-  systemd.user.sockets.speech-dispatcher = {
-    enable = false;
-    wantedBy = lib.mkForce [ ];
-  };
+  services.speechd.enable = false;
 }

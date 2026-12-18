@@ -2,9 +2,8 @@
 
 {
   imports = [
-    ./desktop.nix
-    ./fastfetch.nix
     ./fish.nix
+    ./desktop.nix
     ./kitty.nix
     ./neovim.nix
     ./hyprland
@@ -12,10 +11,11 @@
     ./zed.nix
   ];
 
-  home.username = "meow";
-  home.homeDirectory = "/home/meow";
   home.stateVersion = "26.05";
 
-  programs.home-manager.enable = true;
   xdg.enable = true;
+  xdg.configFile."fastfetch/config.jsonc" = {
+    source = ./fastfetch/config.jsonc;
+    force = true;
+  };
 }

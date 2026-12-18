@@ -1,6 +1,8 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
 
 {
+  programs.fish.enable = true;
+
   users.users.meow = {
     isNormalUser = true;
     uid = 1000;

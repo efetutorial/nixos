@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 
 {
   services.flatpak = {
@@ -14,8 +14,6 @@
   };
 
   services.gvfs.enable = true;
-
-  environment.systemPackages = [ pkgs.wl-clipboard ];
 
   environment.etc."xdg/bat/config".text = ''
     --plain
@@ -38,12 +36,4 @@
     paint_mode=arrow
     early_exit=true
   '';
-
-  environment.etc."xdg/tig/config".text = ''
-    set line-graphics = utf-8
-    set tab-size = 4
-    color cursor 15 blue
-    set main-view = date:relative id:yes author:full commit-title:yes,graph,refs,overflow=no
-  '';
-
 }
