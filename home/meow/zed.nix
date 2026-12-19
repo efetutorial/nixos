@@ -221,8 +221,11 @@ in
 {
   programs.zed-editor = {
     enable = true;
-    extraPackages = [ pkgs.zed-discord-presence ];
-    extensions = [ "html" ];
+    extraPackages = [
+      pkgs.zed-discord-presence
+      pkgs.nil
+    ];
+    extensions = [ "html" "discord-presence" "nix" "lua" ];
     themes.moonfly = moonfly;
 
     userSettings = {
@@ -239,7 +242,7 @@ in
 
       base_keymap = "VSCode";
       vim_mode = false;
-      enable_language_server = false;
+      enable_language_server = true;
       show_edit_predictions = false;
       show_completions_on_input = false;
       diagnostics.button = false;
@@ -248,6 +251,11 @@ in
         button = false;
         threads_sidebar.position = "right";
       };
+      languages.Nix.language_servers = [
+        "nil"
+        "!nixd"
+        "..."
+      ];
       telemetry = {
         diagnostics = false;
         metrics = false;

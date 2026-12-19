@@ -122,5 +122,6 @@ in
     epic-games-launcher
     (callPackage ../pkgs/claude-desktop.nix { })
     (callPackage ../pkgs/iriunwebcam.nix { })
+    inputs.openanime.packages.${system}.default
   ];
 }

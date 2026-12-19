@@ -27,7 +27,24 @@ Row {
             readonly property list<HyprlandToplevel> windows: modelData.toplevels.values
             readonly property HyprlandToplevel window: Focus.lastIn(modelData)
             readonly property string appId: window?.wayland?.appId || window?.lastIpcObject?.class || ""
-            readonly property string icon: appId ? Quickshell.iconPath(DesktopEntries.heuristicLookup(appId)?.icon ?? appId, "application-x-executable") : ""
+            readonly property string icon: {
+                if (!appId)
+                    return "";
+                const title = (window?.title ?? "").toLowerCase();
+                const candidates = [
+                    DesktopEntries.heuristicLookup(appId)?.icon,
+                    appId.replace(/^steam_app_(\d+)$/, "steam_icon_$1"),
+                    DesktopEntries.applications.values.find(e => e.name.toLowerCase() === title)?.icon,
+                    appId,
+                    appId.toLowerCase(),
+                ];
+                for (const c of candidates) {
+                    const p = c ? Quickshell.iconPath(c, true) : "";
+                    if (p)
+                        return p;
+                }
+                return Quickshell.iconPath("application-x-executable");
+            }
 
             implicitWidth: content.implicitWidth + 2 * Theme.pad
             implicitHeight: Theme.barHeight

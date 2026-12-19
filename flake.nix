@@ -34,6 +34,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    openanime = {
+      url = "github:OpenAnime/desktop-ts";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =
