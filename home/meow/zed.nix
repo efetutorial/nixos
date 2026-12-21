@@ -225,7 +225,43 @@ in
       pkgs.zed-discord-presence
       pkgs.nil
     ];
-    extensions = [ "html" "discord-presence" "nix" "lua" ];
+    extensions = [
+      "html"
+      "discord-presence"
+      "nix"
+      "lua"
+
+      "scss"
+      "vue"
+      "svelte"
+      "astro"
+      "php"
+      "sql"
+
+      "toml"
+      "dockerfile"
+      "docker-compose"
+      "make"
+      "xml"
+      "ini"
+      "env"
+      "git-firefly"
+
+      "java"
+      "kotlin"
+      "csharp"
+      "swift"
+      "dart"
+      "zig"
+
+      "ruby"
+      "elixir"
+      "haskell"
+      "proto"
+      "graphql"
+      "latex"
+      "typst"
+    ];
     themes.moonfly = moonfly;
 
     userSettings = {
