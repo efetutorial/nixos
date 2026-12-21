@@ -14,7 +14,8 @@ PanelWindow {
 
     property string mode: "apps"
     property list<var> entries
-    property list<string> clips
+    property var apps: []
+    property var clips: []
     property int current: 0
 
     readonly property int maxRows: 12
@@ -22,7 +23,6 @@ PanelWindow {
     readonly property int fileLimit: 60
     readonly property int clipLimit: 100
 
-    readonly property string query: input.text
     readonly property string prompt: ({ apps: "run", clip: "clip", power: "power" })[mode]
     readonly property list<var> power: [
         { text: "lock", sub: "loginctl lock-session", cmd: ["loginctl", "lock-session"] },
@@ -40,6 +40,8 @@ PanelWindow {
         input.text = "";
         visible = true;
         input.forceActiveFocus();
+        if (m === "apps")
+            prepApps();
         if (m === "clip")
             run(clipProc, ["cliphist", "list"]);
         refresh();
@@ -61,29 +63,65 @@ PanelWindow {
         Quickshell.execDetached(["uwsm", "app", "--", ...cmd]);
     }
 
-    function matches(q: string, ...fields): int {
-        const hay = [].concat(...fields).filter(Boolean).map(f => `${f}`.toLowerCase());
-        if (hay[0]?.startsWith(q))
-            return 0;
-        if (hay[0]?.includes(q))
-            return 1;
-        return hay.slice(1).some(f => f.includes(q)) ? 2 : -1;
+    function prepApps(): void {
+        apps = DesktopEntries.applications.values
+            .filter(e => !e.noDisplay)
+            .sort((a, b) => a.name.localeCompare(b.name))
+            .map(e => ({ e, key: e.name.toLowerCase() }));
+    }
+
+    function boundary(t: string, i: int): bool {
+        return i === 0 || /[\s\-_.\/]/.test(t[i - 1]);
+    }
+
+    function score(q: string, t: string): real {
+        const at = t.indexOf(q);
+        if (at >= 0)
+            return 10000 + (at === 0 ? 200 : boundary(t, at) ? 100 : 0) - Math.min(at, 99) - Math.min(t.length, 99) / 100;
+        let s = 0;
+        let last = -1;
+        for (const c of q) {
+            const i = t.indexOf(c, last + 1);
+            if (i < 0)
+                return -1;
+            s += 10 + (i === last + 1 ? 20 : 0) + (boundary(t, i) ? 30 : 0) - Math.min(i - last - 1, 10);
+            last = i;
+        }
+        return s;
+    }
+
+    function fuzzy(q: string, t: string): real {
+        let total = 0;
+        for (const tok of q.split(/\s+/).filter(Boolean)) {
+            const s = score(tok, t);
+            if (s < 0)
+                return -1;
+            total += s;
+        }
+        return total;
+    }
+
+    function rank(items: var, q: string, key: var): var {
+        return items
+            .map((x, i) => ({ x, i, s: fuzzy(q, key(x)) }))
+            .filter(r => r.s >= 0)
+            .sort((a, b) => b.s - a.s || a.i - b.i)
+            .map(r => r.x);
     }
 
     function refresh(): void {
         current = 0;
-        const q = query.trim().toLowerCase();
+        const q = input.text.trim().toLowerCase();
 
         if (mode === "power") {
-            entries = power.filter(p => p.text.includes(q)).map(p => ({ text: p.text, sub: p.sub, exec: () => Quickshell.execDetached(p.cmd) }));
+            entries = rank(power, q, p => p.text).map(p => ({ text: p.text, sub: p.sub, exec: () => Quickshell.execDetached(p.cmd) }));
             return;
         }
 
         if (mode === "clip") {
-            entries = clips
-                .filter(l => l.toLowerCase().includes(q))
+            entries = rank(clips, q, c => c.key)
                 .slice(0, root.clipLimit)
-                .map(l => ({ text: l.slice(l.indexOf("\t") + 1), exec: () => Quickshell.execDetached(["sh", "-c", "printf '%s' \"$1\" | cliphist decode | wl-copy", "sh", l]) }));
+                .map(c => ({ text: c.text, exec: () => Quickshell.execDetached(["sh", "-c", "printf '%s' \"$1\" | cliphist decode | wl-copy", "sh", c.raw]) }));
             return;
         }
 
@@ -97,15 +135,11 @@ PanelWindow {
         if (q.startsWith("=")) {
             entries = [];
             if (q.length > 1)
-                run(calcProc, ["qalc", "-t", query.trim().slice(1)]);
+                run(calcProc, ["qalc", "-t", input.text.trim().slice(1)]);
             return;
         }
 
-        entries = DesktopEntries.applications.values
-            .filter(e => !e.noDisplay)
-            .map(e => ({ e, score: matches(q, e.name, e.genericName, e.keywords, e.comment) }))
-            .filter(x => x.score >= 0)
-            .sort((a, b) => a.score - b.score || a.e.name.localeCompare(b.e.name))
+        entries = rank(apps, q, a => a.key)
             .slice(0, root.appLimit)
             .map(({ e }) => ({ text: e.name, sub: e.genericName, icon: e.icon, exec: () => root.spawn(/^[A-Za-z0-9._-]+$/.test(e.id) ? [`${e.id}.desktop`] : e.command) }));
     }
@@ -141,15 +175,17 @@ PanelWindow {
         target: DesktopEntries
 
         function onApplicationsChanged(): void {
-            if (root.visible && root.mode === "apps")
+            if (root.visible && root.mode === "apps") {
+                root.prepApps();
                 root.refresh();
+            }
         }
     }
 
     Timer {
         id: debounce
         interval: 120
-        onTriggered: root.run(fdProc, ["fd", "--fixed-strings", "--max-results", `${root.fileLimit}`, "--", root.query.trim().slice(1), Quickshell.env("HOME")])
+        onTriggered: root.run(fdProc, ["fd", "--fixed-strings", "--max-results", `${root.fileLimit}`, "--", input.text.trim().slice(1), Quickshell.env("HOME")])
     }
 
     Process {
@@ -176,7 +212,10 @@ PanelWindow {
         id: clipProc
         stdout: StdioCollector {
             onStreamFinished: {
-                root.clips = text.split("\n").filter(Boolean);
+                root.clips = text.split("\n").filter(Boolean).map(raw => {
+                    const t = raw.slice(raw.indexOf("\t") + 1);
+                    return { raw, text: t, key: t.toLowerCase() };
+                });
                 root.refresh();
             }
         }
