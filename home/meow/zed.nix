@@ -251,7 +251,6 @@ in
       "java"
       "kotlin"
       "csharp"
-      "swift"
       "dart"
       "zig"
 
@@ -291,6 +290,16 @@ in
       languages.Nix.language_servers = [
         "nil"
         "!nixd"
+        "..."
+      ];
+      languages.C.language_servers = [
+        "clangd"
+        "!sourcekit-lsp"
+        "..."
+      ];
+      languages."C++".language_servers = [
+        "clangd"
+        "!sourcekit-lsp"
         "..."
       ];
       telemetry = {
