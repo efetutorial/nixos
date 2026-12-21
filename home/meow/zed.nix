@@ -224,6 +224,7 @@ in
     extraPackages = [
       pkgs.zed-discord-presence
       pkgs.nil
+      pkgs.clang-tools
     ];
     extensions = [
       "html"
