@@ -8,3 +8,5 @@ if status is-interactive; and not set -q WAYLAND_DISPLAY
         set -gx XDG_SESSION_TYPE wayland
     end
 end
+
+fish_add_path -P ~/.local/bin ~/.grok/bin ~/.opencode/bin ~/.npm-global/bin

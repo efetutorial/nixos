@@ -12,6 +12,7 @@
     ".local/bin"
     ".grok/bin"
     ".opencode/bin"
+    ".npm-global/bin"
   ];
 
   xdg.configFile."tig/config".text = ''
