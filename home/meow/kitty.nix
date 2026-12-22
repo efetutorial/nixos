@@ -21,12 +21,10 @@
       tab_bar_style = "separator";
       tab_separator = ''""'';
       tab_title_template = ''" {index} {title} "'';
-      allow_remote_control = true;
       close_on_child_death = true;
       confirm_os_window_close = 0;
       cursor_shape = "beam";
       enable_audio_bell = false;
-      listen_on = "unix:@kitty";
       mouse_hide_wait = 0;
       scrollback_lines = 100000;
       strip_trailing_spaces = "always";

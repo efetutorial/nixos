@@ -24,6 +24,8 @@
 
   programs.nix-ld.enable = true;
 
+  boot.kernel.sysctl."fs.inotify.max_user_watches" = 2097152;
+
   powerManagement.cpuFreqGovernor = "performance";
 
   fonts.packages = with pkgs; [
