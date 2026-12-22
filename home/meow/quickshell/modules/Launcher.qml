@@ -14,22 +14,20 @@ PanelWindow {
 
     property string mode: "apps"
     property list<var> entries
-    property var apps: []
     property var clips: []
     property int current: 0
 
-    readonly property int maxRows: 12
-    readonly property int appLimit: 50
-    readonly property int fileLimit: 60
-    readonly property int clipLimit: 100
-
+    readonly property string home: Quickshell.env("HOME")
     readonly property string prompt: ({ apps: "run", clip: "clip", power: "power" })[mode]
-    readonly property list<var> power: [
-        { text: "lock", sub: "loginctl lock-session", cmd: ["loginctl", "lock-session"] },
-        { text: "logout", sub: "uwsm stop", cmd: ["uwsm", "stop"] },
-        { text: "reboot", sub: "systemctl reboot", cmd: ["systemctl", "reboot"] },
-        { text: "poweroff", sub: "systemctl poweroff", cmd: ["systemctl", "poweroff"] }
-    ]
+    readonly property var apps: DesktopEntries.applications.values
+        .filter(e => !e.noDisplay)
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map(e => ({ text: e.name, sub: e.genericName, icon: e.icon, exec: () => spawn(/^[A-Za-z0-9._-]+$/.test(e.id) ? [`${e.id}.desktop`] : e.command) }))
+    readonly property var power: [["lock", "loginctl lock-session"], ["logout", "uwsm stop"], ["reboot", "systemctl reboot"], ["poweroff", "systemctl poweroff"]]
+        .map(([text, sub]) => ({ text, sub, exec: () => Quickshell.execDetached(sub.split(" ")) }))
+
+    onAppsChanged: if (visible && mode === "apps")
+        refresh()
 
     function open(m: string): void {
         if (visible && mode === m) {
@@ -40,8 +38,6 @@ PanelWindow {
         input.text = "";
         visible = true;
         input.forceActiveFocus();
-        if (m === "apps")
-            prepApps();
         if (m === "clip")
             run(clipProc, ["cliphist", "list"]);
         refresh();
@@ -61,13 +57,6 @@ PanelWindow {
 
     function spawn(cmd: list<string>): void {
         Quickshell.execDetached(["uwsm", "app", "--", ...cmd]);
-    }
-
-    function prepApps(): void {
-        apps = DesktopEntries.applications.values
-            .filter(e => !e.noDisplay)
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(e => ({ e, key: e.name.toLowerCase() }));
     }
 
     function boundary(t: string, i: int): bool {
@@ -101,9 +90,9 @@ PanelWindow {
         return total;
     }
 
-    function rank(items: var, q: string, key: var): var {
+    function rank(items: var, q: string): var {
         return items
-            .map((x, i) => ({ x, i, s: fuzzy(q, key(x)) }))
+            .map((x, i) => ({ x, i, s: fuzzy(q, x.text.toLowerCase()) }))
             .filter(r => r.s >= 0)
             .sort((a, b) => b.s - a.s || a.i - b.i)
             .map(r => r.x);
@@ -113,35 +102,16 @@ PanelWindow {
         current = 0;
         const q = input.text.trim().toLowerCase();
 
-        if (mode === "power") {
-            entries = rank(power, q, p => p.text).map(p => ({ text: p.text, sub: p.sub, exec: () => Quickshell.execDetached(p.cmd) }));
-            return;
-        }
-
-        if (mode === "clip") {
-            entries = rank(clips, q, c => c.key)
-                .slice(0, root.clipLimit)
-                .map(c => ({ text: c.text, exec: () => Quickshell.execDetached(["sh", "-c", "printf '%s' \"$1\" | cliphist decode | wl-copy", "sh", c.raw]) }));
-            return;
-        }
-
-        if (q.startsWith("/")) {
+        if (mode === "apps" && /^[\/=]/.test(q)) {
             entries = [];
-            if (q.length > 1)
+            if (q.length > 1 && q[0] === "/")
                 debounce.restart();
-            return;
-        }
-
-        if (q.startsWith("=")) {
-            entries = [];
-            if (q.length > 1)
+            else if (q.length > 1)
                 run(calcProc, ["qalc", "-t", input.text.trim().slice(1)]);
             return;
         }
 
-        entries = rank(apps, q, a => a.key)
-            .slice(0, root.appLimit)
-            .map(({ e }) => ({ text: e.name, sub: e.genericName, icon: e.icon, exec: () => root.spawn(/^[A-Za-z0-9._-]+$/.test(e.id) ? [`${e.id}.desktop`] : e.command) }));
+        entries = rank({ apps, clip: clips, power }[mode], q).slice(0, mode === "clip" ? 100 : 50);
     }
 
     function activate(): void {
@@ -171,28 +141,17 @@ PanelWindow {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     WlrLayershell.namespace: "qs-launcher"
 
-    Connections {
-        target: DesktopEntries
-
-        function onApplicationsChanged(): void {
-            if (root.visible && root.mode === "apps") {
-                root.prepApps();
-                root.refresh();
-            }
-        }
-    }
-
     Timer {
         id: debounce
         interval: 120
-        onTriggered: root.run(fdProc, ["fd", "--fixed-strings", "--max-results", `${root.fileLimit}`, "--", input.text.trim().slice(1), Quickshell.env("HOME")])
+        onTriggered: root.run(fdProc, ["fd", "--fixed-strings", "--max-results", "60", "--", input.text.trim().slice(1), root.home])
     }
 
     Process {
         id: fdProc
         stdout: StdioCollector {
             onStreamFinished: root.entries = text.split("\n").filter(Boolean).map(path => ({
-                text: path.replace(Quickshell.env("HOME"), "~"),
+                text: path.replace(root.home, "~"),
                 exec: () => root.spawn(["xdg-open", path])
             }))
         }
@@ -213,8 +172,8 @@ PanelWindow {
         stdout: StdioCollector {
             onStreamFinished: {
                 root.clips = text.split("\n").filter(Boolean).map(raw => {
-                    const t = raw.slice(raw.indexOf("\t") + 1);
-                    return { raw, text: t, key: t.toLowerCase() };
+                    const text = raw.slice(raw.indexOf("\t") + 1);
+                    return { text, exec: () => Quickshell.execDetached(["sh", "-c", "printf '%s' \"$1\" | cliphist decode | wl-copy", "sh", raw]) };
                 });
                 root.refresh();
             }
@@ -301,7 +260,7 @@ PanelWindow {
             ListView {
                 id: list
                 Layout.fillWidth: true
-                Layout.preferredHeight: Math.min(count, root.maxRows) * Theme.barHeight
+                Layout.preferredHeight: Math.min(count, 12) * Theme.barHeight
                 Layout.bottomMargin: count > 0 ? Theme.pad / 2 : 0
                 Layout.topMargin: count > 0 ? Theme.pad / 2 : 0
                 clip: true
