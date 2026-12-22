@@ -24,21 +24,19 @@ Row {
 
             required property HyprlandWorkspace modelData
             readonly property bool active: root.monitor?.activeWorkspace === modelData
-            readonly property list<HyprlandToplevel> windows: modelData.toplevels.values
             readonly property HyprlandToplevel window: Focus.lastIn(modelData)
             readonly property string appId: window?.wayland?.appId || window?.lastIpcObject?.class || ""
             readonly property string icon: {
                 if (!appId)
                     return "";
                 const title = (window?.title ?? "").toLowerCase();
-                const candidates = [
+                for (const c of [
                     DesktopEntries.heuristicLookup(appId)?.icon,
                     appId.replace(/^steam_app_(\d+)$/, "steam_icon_$1"),
                     DesktopEntries.applications.values.find(e => e.name.toLowerCase() === title)?.icon,
                     appId,
                     appId.toLowerCase(),
-                ];
-                for (const c of candidates) {
+                ]) {
                     const p = c ? Quickshell.iconPath(c, true) : "";
                     if (p)
                         return p;
@@ -60,7 +58,7 @@ Row {
                     text: tag.modelData.name
                     color: tag.active ? Theme.bg
                          : tag.modelData.urgent ? Theme.red
-                         : tag.windows.length > 0 ? Theme.fg
+                         : tag.window ? Theme.fg
                          : Theme.fgDim
                 }
 
