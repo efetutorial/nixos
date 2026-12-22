@@ -7,13 +7,6 @@
   console.keyMap = "trq";
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.overlays = [
-    (final: prev: {
-      code = prev.code.overrideAttrs (old: {
-        buildInputs = (old.buildInputs or [ ]) ++ [ final.oniguruma ];
-      });
-    })
-  ];
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"

@@ -2,22 +2,7 @@
 
 let
   system = pkgs.stdenv.hostPlatform.system;
-
-  discord-ptb-fixed =
-    let
-      unwrapped = pkgs.discord-ptb.unwrappedDiscord;
-    in
-    pkgs.discord-ptb.override {
-      unwrappedDiscord = unwrapped.overrideAttrs (old: {
-        stageModules = pkgs.writeShellScript "discord-stage-modules" (
-          builtins.replaceStrings [ "ln -sn " ] [ "cp -rL --no-preserve=mode " ] (
-            builtins.readFile old.stageModules
-          )
-        );
-      });
-    };
 in
-
 {
   environment.systemPackages = with pkgs; [
     bfs
@@ -75,7 +60,7 @@ in
     kdePackages.qtsvg
     haruna
     discord
-    discord-ptb-fixed
+    discord-ptb
     inputs.discord-phoenix.packages.${system}.default
     telegram-desktop
     spotify
