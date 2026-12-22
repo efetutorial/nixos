@@ -9,6 +9,19 @@
 let
   sunshineHome = config.users.users.meow.home;
   sunshineRuntime = "/run/user/${toString config.users.users.meow.uid}";
+  inherit (config.meow.desktop) primaryOutput;
+
+  setPrimary =
+    name: monitor:
+    toString (
+      pkgs.writeShellScript "sunshine-${name}" ''
+        exec ${lib.getExe' config.programs.hyprland.package "hyprctl"} -i 0 eval \
+          'hl.monitor({ output = "${primaryOutput}", ${monitor} })'
+      ''
+    );
+  primaryNative = setPrimary "primary-native" ''mode = "2560x1440@240", position = "0x0", scale = 1'';
+  primary1080p = setPrimary "primary-1080p" ''mode = "1920x1080@240", position = "0x0", scale = 1'';
+  primaryOff = setPrimary "primary-off" "disabled = true";
 in
 {
   services.sunshine = {
@@ -17,6 +30,57 @@ in
     autoStart = false;
     capSysAdmin = false;
     openFirewall = false;
+    settings = {
+      audio_sink = "alsa_output.usb-Razer_Razer_USB_Sound_Card_00000000-00.analog-stereo";
+      hevc_mode = 1;
+      av1_mode = 1;
+      output_name = primaryOutput;
+      capture = "kms";
+      encoder = "nvenc";
+      system_tray = "disabled";
+    };
+    applications.apps = [
+      {
+        name = "ANA EKRAN (${primaryOutput})";
+        image-path = "desktop.png";
+        auto-detach = true;
+        wait-all = true;
+        exit-timeout = 5;
+      }
+      {
+        name = "Low Res Desktop";
+        image-path = "desktop.png";
+        prep-cmd = [
+          {
+            do = primary1080p;
+            undo = primaryNative;
+          }
+        ];
+      }
+      {
+        name = "Steam Big Picture";
+        image-path = "steam.png";
+        detached = [ "setsid steam steam://open/bigpicture" ];
+        prep-cmd = [
+          {
+            do = "";
+            undo = "setsid steam steam://close/bigpicture";
+          }
+        ];
+      }
+      {
+        name = "YAN EKRAN";
+        auto-detach = true;
+        wait-all = true;
+        exit-timeout = 5;
+        prep-cmd = [
+          {
+            do = primaryOff;
+            undo = primaryNative;
+          }
+        ];
+      }
+    ];
   };
 
   users.users.meow.linger = true;
@@ -58,13 +122,7 @@ in
         "-d"
         sunshineRuntime
       ];
-      ExecStart = utils.escapeSystemdExecArgs [
-        (lib.getExe config.services.sunshine.package)
-        "${sunshineHome}/.config/sunshine/sunshine.conf"
-        "capture=kms"
-        "encoder=nvenc"
-        "system_tray=disabled"
-      ];
+      inherit (config.systemd.user.services.sunshine.serviceConfig) ExecStart;
       SupplementaryGroups = [
         "video"
         "render"
