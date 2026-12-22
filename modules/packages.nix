@@ -22,7 +22,6 @@ in
   environment.systemPackages = with pkgs; [
     bfs
     btop
-    fastfetch
     hyfetch
     inputs.areofyl-fetch.packages.${system}.default
     figlet
@@ -64,17 +63,14 @@ in
     qbittorrent
     grim
     slurp
-    swappy
     wf-recorder
     libnotify
     wl-clipboard
     kdePackages.dolphin
     kdePackages.ark
     kdePackages.kde-cli-tools
-    kdePackages.kio
     kdePackages.kio-extras
     kdePackages.breeze
-    kdePackages.plasma-integration
     kdePackages.ffmpegthumbs
     kdePackages.qtsvg
     haruna

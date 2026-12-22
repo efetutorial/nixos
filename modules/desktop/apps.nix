@@ -14,21 +14,4 @@
   };
 
   services.gvfs.enable = true;
-
-  environment.etc."xdg/bat/config".text = ''
-    --plain
-    --theme=gruvbox-dark
-  '';
-
-  environment.etc."xdg/atuin/config.toml".text = ''
-    update_check = false
-    style = "compact"
-  '';
-
-  environment.etc."xdg/swappy/config".text = ''
-    [Default]
-    save_dir=/tmp/screenshots
-    paint_mode=arrow
-    early_exit=true
-  '';
 }

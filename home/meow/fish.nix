@@ -1,8 +1,12 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   home.packages = with pkgs; [
-    bat
     eza
     tig
     yazi
@@ -24,10 +28,29 @@
 
   programs.fish = {
     enable = true;
-    shellInit = builtins.readFile ./fish/shell-init.fish;
+    shellInit = ''
+      if status is-interactive; and not set -q WAYLAND_DISPLAY
+          set -l wayland_display (systemctl --user show-environment \
+              | string match 'WAYLAND_DISPLAY=*' \
+              | string replace 'WAYLAND_DISPLAY=' ''')
+
+          if test -n "$wayland_display"; and test -S "$XDG_RUNTIME_DIR/$wayland_display"
+              set -gx WAYLAND_DISPLAY $wayland_display
+              set -gx XDG_SESSION_TYPE wayland
+          end
+      end
+
+      fish_add_path -P ${lib.concatStringsSep " " config.home.sessionPath}
+    '';
     interactiveShellInit = ''
       source ${pkgs.vimPlugins.vim-moonfly-colors}/extras/moonfly.fish
-      ${builtins.readFile ./fish/interactive.fish}
+
+      set -g fish_greeting
+
+      set -g __fish_git_prompt_showdirtystate 1
+      set -g __fish_git_prompt_char_dirtystate '*'
+      set -g __fish_git_prompt_char_stagedstate '+'
+      set -g __fish_git_prompt_char_untrackedfiles ""
     '';
 
     shellAliases = {
@@ -35,6 +58,40 @@
       ll = "eza -l --icons=auto --group-directories-first --git --time-style=relative";
       la = "eza -la --icons=auto --group-directories-first --git --time-style=relative";
       lt = "eza --tree --level=2 --icons=auto --group-directories-first";
+    };
+
+    functions.fish_prompt = ''
+      set -l last_status $status
+      set_color 80a0ff --bold
+      echo -n (prompt_pwd --full-length-dirs 2)
+      set_color normal
+      set -l branch (fish_git_prompt '%s')
+      if test -n "$branch"
+          set_color 949494
+          echo -n "   $branch"
+      end
+      if test $last_status -ne 0
+          set_color ff5d5d
+      else
+          set_color bdbdbd
+      end
+      echo -n ' ❯ '
+      set_color normal
+    '';
+
+    functions.fish_right_prompt = ''
+      if test $CMD_DURATION -ge 3000
+          set_color 626262
+          printf '%.1fs' (math $CMD_DURATION / 1000)
+          set_color normal
+      end
+    '';
+
+    functions.clear = {
+      description = "Clear terminal and scrollback";
+      body = ''
+        printf "\033[2J\033[3J\033[H"
+      '';
     };
 
     functions.sudo = ''
@@ -69,6 +126,10 @@
     enableBashIntegration = false;
     enableZshIntegration = false;
     flags = [ "--disable-up-arrow" ];
+    settings = {
+      update_check = false;
+      style = "compact";
+    };
   };
 
   programs.zoxide = {

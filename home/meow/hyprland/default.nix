@@ -1,30 +1,10 @@
-{
-  config,
-  osConfig,
-  pkgs,
-  ...
-}:
+{ config, pkgs, ... }:
 
 let
   wallpaper = "${config.xdg.dataHome}/wallpapers/akame.png";
 in
 {
-  wayland.windowManager.hyprland = {
-    enable = true;
-    package = osConfig.programs.hyprland.package;
-    portalPackage = null;
-    configType = "lua";
-    systemd.enable = false;
-
-    extraLuaFiles.main =
-      builtins.replaceStrings
-        [ "@primaryOutput@" "@secondaryOutput@" ]
-        [
-          osConfig.meow.desktop.primaryOutput
-          osConfig.meow.desktop.secondaryOutput
-        ]
-        (builtins.readFile ./hyprland.lua);
-  };
+  imports = [ ./settings.nix ];
 
   services.hyprpolkitagent.enable = true;
 
@@ -129,8 +109,6 @@ in
       ];
     };
   };
-
-  dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
   home.pointerCursor = {
     enable = true;

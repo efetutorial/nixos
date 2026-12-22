@@ -1,9 +1,9 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   programs.quickshell = {
     enable = true;
-    configs.default = ./quickshell;
+    configs.default = inputs.quickshell-config;
     activeConfig = "default";
     systemd.enable = true;
   };
@@ -11,7 +11,7 @@
   systemd.user.services.quickshell = {
     Unit = {
       PartOf = [ "graphical-session.target" ];
-      X-Restart-Triggers = [ "${./quickshell}" ];
+      X-Restart-Triggers = [ "${inputs.quickshell-config}" ];
     };
     Service = {
       Slice = "session.slice";

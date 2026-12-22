@@ -3,7 +3,7 @@
 {
   imports = [
     ./hyprland
-    ./theme
+    ./theme.nix
     ./ly
     ./gpu-screen-recorder.nix
     ./apps.nix
