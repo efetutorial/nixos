@@ -22,6 +22,30 @@ let
   primaryNative = setPrimary "primary-native" ''mode = "2560x1440@240", position = "0x0", scale = 1'';
   primary1080p = setPrimary "primary-1080p" ''mode = "1920x1080@240", position = "0x0", scale = 1'';
   primaryOff = setPrimary "primary-off" "disabled = true";
+
+  capabilities = [
+    "CAP_SYS_ADMIN"
+    "CAP_SYS_NICE"
+  ];
+
+  tcpPorts = [
+    47984
+    47989
+    47990
+    48010
+  ];
+  udpPorts = [
+    47998
+    47999
+    48000
+    48002
+    48010
+  ];
+  acceptLan =
+    protocol: ports:
+    "iptables -w -A nixos-fw -i eno1 -s 192.168.1.0/24 -p ${protocol} -m multiport --dports ${
+      lib.concatMapStringsSep "," toString ports
+    } -j nixos-fw-accept";
 in
 {
   services.sunshine = {
@@ -29,8 +53,6 @@ in
     package = pkgs.sunshine.override { cudaSupport = true; };
     autoStart = false;
     settings = {
-      hevc_mode = 1;
-      av1_mode = 1;
       output_name = primaryOutput;
       capture = "kms";
       encoder = "nvenc";
@@ -125,31 +147,20 @@ in
         "render"
         "uinput"
       ];
-      AmbientCapabilities = [ "CAP_SYS_ADMIN" ];
-      CapabilityBoundingSet = [ "CAP_SYS_ADMIN" ];
+      AmbientCapabilities = capabilities;
+      CapabilityBoundingSet = capabilities;
       Restart = "always";
       RestartSec = "5s";
     };
   };
 
   networking.firewall.interfaces.wg0 = {
-    allowedTCPPorts = [
-      47984
-      47989
-      47990
-      48010
-    ];
-    allowedUDPPorts = [
-      47998
-      47999
-      48000
-      48002
-      48010
-    ];
+    allowedTCPPorts = tcpPorts;
+    allowedUDPPorts = udpPorts;
   };
 
   networking.firewall.extraCommands = ''
-    iptables -w -A nixos-fw -i eno1 -s 192.168.1.0/24 -p tcp -m multiport --dports 47984,47989,47990,48010 -j nixos-fw-accept
-    iptables -w -A nixos-fw -i eno1 -s 192.168.1.0/24 -p udp -m multiport --dports 47998,47999,48000,48002,48010 -j nixos-fw-accept
+    ${acceptLan "tcp" tcpPorts}
+    ${acceptLan "udp" udpPorts}
   '';
 }
