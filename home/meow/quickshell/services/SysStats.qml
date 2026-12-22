@@ -32,17 +32,14 @@ Singleton {
             stat.reload();
             meminfo.reload();
 
-            const f = stat.text().split("\n", 1)[0].trim().split(/\s+/).slice(1).map(Number);
-            const idle = f[3] + f[4];
-            const total = f.reduce((a, b) => a + b, 0);
-            const [pIdle, pTotal] = root.prev;
-            if (pTotal > 0 && total > pTotal)
-                root.cpu = Math.round(100 * (1 - (idle - pIdle) / (total - pTotal)));
+            const cpu = stat.text().split("\n", 1)[0].match(/\d+/g).map(Number);
+            const idle = cpu[3] + cpu[4];
+            const total = cpu.reduce((a, b) => a + b);
+            root.cpu = Math.round(100 * (1 - (idle - root.prev[0]) / (total - root.prev[1])));
             root.prev = [idle, total];
 
-            const m = meminfo.text();
-            const kb = key => Number(m.match(new RegExp(`^${key}:\\s+(\\d+)`, "m"))[1]);
-            root.mem = Math.round(100 * (1 - kb("MemAvailable") / kb("MemTotal")));
+            const [memTotal, , memAvailable] = meminfo.text().match(/\d+/g);
+            root.mem = Math.round(100 * (1 - memAvailable / memTotal));
         }
     }
 }

@@ -12,41 +12,39 @@ Row {
 
     required property HyprlandMonitor monitor
 
+    function icon(window: HyprlandToplevel): string {
+        const id = window?.wayland?.appId || window?.lastIpcObject?.class;
+        if (!id)
+            return "";
+        const title = window.title.toLowerCase();
+        const name = [
+            DesktopEntries.heuristicLookup(id)?.icon,
+            id.replace(/^steam_app_(\d+)$/, "steam_icon_$1"),
+            DesktopEntries.applications.values.find(e => e.name.toLowerCase() === title)?.icon,
+            id,
+            id.toLowerCase()
+        ].find(n => n && Quickshell.iconPath(n, true));
+        return Quickshell.iconPath(name ?? "application-x-executable");
+    }
+
     Repeater {
         model: ScriptModel {
-            values: Hyprland.workspaces.values
-                .filter(w => w.id > 0 && w.monitor === root.monitor)
-                .sort((a, b) => a.id - b.id)
+            values: Hyprland.workspaces.values.filter(w => w.id > 0 && w.monitor === root.monitor)
         }
 
         Rectangle {
             id: tag
 
             required property HyprlandWorkspace modelData
-            readonly property bool active: root.monitor?.activeWorkspace === modelData
-            readonly property HyprlandToplevel window: Focus.lastIn(modelData)
-            readonly property string appId: window?.wayland?.appId || window?.lastIpcObject?.class || ""
-            readonly property string icon: {
-                if (!appId)
-                    return "";
-                const title = (window?.title ?? "").toLowerCase();
-                for (const c of [
-                    DesktopEntries.heuristicLookup(appId)?.icon,
-                    appId.replace(/^steam_app_(\d+)$/, "steam_icon_$1"),
-                    DesktopEntries.applications.values.find(e => e.name.toLowerCase() === title)?.icon,
-                    appId,
-                    appId.toLowerCase(),
-                ]) {
-                    const p = c ? Quickshell.iconPath(c, true) : "";
-                    if (p)
-                        return p;
-                }
-                return Quickshell.iconPath("application-x-executable");
-            }
+            readonly property list<HyprlandToplevel> windows: modelData.toplevels.values
+            readonly property HyprlandToplevel focused: windows.find(t => t.activated) ?? null
+            readonly property HyprlandToplevel window: last?.workspace === modelData ? last : windows[windows.length - 1] ?? null
+            property HyprlandToplevel last
 
+            onFocusedChanged: last = focused ?? last
             implicitWidth: content.implicitWidth + 2 * Theme.pad
             implicitHeight: Theme.barHeight
-            color: active ? Theme.accent : "transparent"
+            color: modelData.active ? Theme.accent : "transparent"
 
             Row {
                 id: content
@@ -54,19 +52,15 @@ Row {
                 spacing: Theme.pad / 2
 
                 Txt {
-                    anchors.verticalCenter: parent.verticalCenter
                     text: tag.modelData.name
-                    color: tag.active ? Theme.bg
-                         : tag.modelData.urgent ? Theme.red
-                         : tag.window ? Theme.fg
-                         : Theme.fgDim
+                    color: tag.modelData.active ? Theme.bg : tag.modelData.urgent ? Theme.red : tag.window ? Theme.fg : Theme.fgDim
                 }
 
                 IconImage {
                     anchors.verticalCenter: parent.verticalCenter
-                    visible: tag.icon !== ""
+                    visible: source != ""
                     implicitSize: Theme.fontSize
-                    source: tag.icon
+                    source: root.icon(tag.window)
                 }
             }
 

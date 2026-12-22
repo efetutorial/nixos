@@ -7,34 +7,24 @@ import Quickshell.Widgets
 import qs.services
 
 Row {
-    id: root
-
-    required property var window
-
     spacing: Theme.pad
     visible: SystemTray.items.values.length > 0
 
     Repeater {
         model: SystemTray.items
 
-        Item {
+        IconImage {
             id: entry
 
             required property SystemTrayItem modelData
 
-            implicitWidth: Theme.fontSize
-            implicitHeight: Theme.barHeight
-
-            IconImage {
-                anchors.centerIn: parent
-                implicitSize: Theme.fontSize
-                source: entry.modelData.icon
-            }
+            implicitSize: Theme.fontSize
+            height: Theme.barHeight
+            source: modelData.icon
 
             QsMenuAnchor {
                 id: menu
                 menu: entry.modelData.menu
-                anchor.window: root.window
                 anchor.item: entry
                 anchor.edges: Edges.Bottom
                 anchor.gravity: Edges.Bottom

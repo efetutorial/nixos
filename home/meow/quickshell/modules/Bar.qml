@@ -13,10 +13,6 @@ PanelWindow {
 
     required property var modelData
     readonly property HyprlandMonitor monitor: Hyprland.monitorFor(modelData)
-    readonly property HyprlandToplevel focused: {
-        const t = Hyprland.activeToplevel;
-        return t?.workspace === monitor?.activeWorkspace ? t : null;
-    }
 
     screen: modelData
     anchors {
@@ -55,7 +51,7 @@ PanelWindow {
         Txt {
             id: title
             Layout.fillWidth: true
-            text: bar.focused?.title ?? ""
+            text: bar.monitor?.activeWorkspace?.toplevels.values.find(t => t.activated)?.title ?? ""
         }
 
         Media {
@@ -64,9 +60,7 @@ PanelWindow {
 
         Sep {}
 
-        Tray {
-            window: bar
-        }
+        Tray {}
 
         Sep {
             visible: Notifs.history.length > 0
