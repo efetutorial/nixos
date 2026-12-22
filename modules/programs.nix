@@ -3,19 +3,7 @@
 {
   programs.steam.enable = true;
 
-  programs.gamemode = {
-    enable = true;
-    settings.general.renice = 10;
-  };
-  users.users.meow.extraGroups = [ "gamemode" ];
-  security.pam.loginLimits = [
-    {
-      domain = "meow";
-      type = "-";
-      item = "nice";
-      value = "-10";
-    }
-  ];
+  security.polkit.enablePkexecWrapper = true;
 
   programs.kdeconnect.enable = true;
 
