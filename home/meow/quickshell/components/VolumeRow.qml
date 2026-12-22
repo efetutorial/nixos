@@ -7,7 +7,7 @@ RowLayout {
     id: row
 
     required property PwNode node
-    property string label: node.nickname || node.description || node.name
+    property string label: (node.isStream ? node.properties["application.name"] : node.nickname) || node.description || node.name
     property bool selected: false
 
     signal picked
@@ -18,32 +18,22 @@ RowLayout {
     implicitHeight: Theme.barHeight
     spacing: Theme.pad
 
-    Txt {
+    TextButton {
         Layout.preferredWidth: Theme.cols(24)
         text: `${row.selected ? "*" : " "} ${row.label}`
         color: row.selected ? Theme.accent : row.muted ? Theme.fgDim : Theme.fg
-
-        MouseArea {
-            anchors.fill: parent
-            onClicked: row.picked()
-        }
+        onClicked: row.picked()
     }
 
     Item {
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        Rectangle {
+        VolumeBar {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width
-            height: 6
-            color: Theme.line
-
-            Rectangle {
-                width: parent.width * Math.min(row.volume, 1)
-                height: parent.height
-                color: row.muted ? Theme.fgDim : Theme.accent
-            }
+            value: row.volume
+            muted: row.muted
         }
 
         MouseArea {

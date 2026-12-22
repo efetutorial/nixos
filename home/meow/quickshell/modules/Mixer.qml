@@ -2,117 +2,65 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import Quickshell.Services.Pipewire
-import Quickshell.Wayland
 import qs.components
 import qs.services
 
-PanelWindow {
+Panel {
+    name: "mixer"
+    title: "mixer"
     visible: Audio.mixerOpen
-    screen: Focus.screen
-    anchors {
-        top: true
-        right: true
-    }
-    margins {
-        top: Theme.pad
-        right: Theme.pad
-    }
-    exclusionMode: ExclusionMode.Normal
     implicitWidth: Theme.cols(60)
-    implicitHeight: column.implicitHeight + 2 * Theme.pad
-    color: "transparent"
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-    WlrLayershell.namespace: "qs-mixer"
+    onDismissed: Audio.mixerOpen = false
 
-    component Section: Txt {
-        Layout.topMargin: Theme.pad / 2
-        color: Theme.fgDim
-    }
+    component Group: ColumnLayout {
+        id: group
 
-    Rectangle {
-        anchors.fill: parent
-        color: Theme.bg
-        border.color: Theme.line
-        radius: Theme.radius
-        focus: true
-        Keys.onEscapePressed: Audio.mixerOpen = false
+        property string title
+        property list<PwNode> nodes
+        property PwNode current
 
-        ColumnLayout {
-            id: column
-            anchors.fill: parent
-            anchors.margins: Theme.pad
-            spacing: 0
+        signal picked(node: PwNode)
 
-            RowLayout {
-                Txt {
-                    Layout.fillWidth: true
-                    text: "mixer"
-                    color: Theme.accent
-                }
+        visible: nodes.length > 0
+        spacing: 0
 
-                Txt {
-                    text: "[x]"
-                    color: Theme.fgDim
+        Txt {
+            Layout.topMargin: Theme.pad / 2
+            text: group.title
+            color: Theme.fgDim
+        }
 
-                    MouseArea {
-                        anchors.fill: parent
-                        onClicked: Audio.mixerOpen = false
-                    }
-                }
-            }
+        Repeater {
+            model: group.nodes
 
-            Section {
-                text: "output"
-            }
-
-            Repeater {
-                model: Audio.sinks
-
-                VolumeRow {
-                    required property PwNode modelData
-                    Layout.fillWidth: true
-                    node: modelData
-                    selected: modelData === Pipewire.defaultAudioSink
-                    onPicked: Pipewire.preferredDefaultAudioSink = modelData
-                }
-            }
-
-            Section {
-                visible: Audio.sources.length > 0
-                text: "input"
-            }
-
-            Repeater {
-                model: Audio.sources
-
-                VolumeRow {
-                    required property PwNode modelData
-                    Layout.fillWidth: true
-                    node: modelData
-                    selected: modelData === Pipewire.defaultAudioSource
-                    onPicked: Pipewire.preferredDefaultAudioSource = modelData
-                }
-            }
-
-            Section {
-                visible: Audio.streams.length > 0
-                text: "apps"
-            }
-
-            Repeater {
-                model: Audio.streams
-
-                VolumeRow {
-                    required property PwNode modelData
-                    Layout.fillWidth: true
-                    node: modelData
-                    label: modelData.properties["application.name"] || modelData.description || modelData.name
-                    onPicked: Audio.toggleMute(modelData)
-                }
+            VolumeRow {
+                required property PwNode modelData
+                Layout.fillWidth: true
+                node: modelData
+                selected: modelData === group.current
+                onPicked: group.picked(modelData)
             }
         }
+    }
+
+    Group {
+        title: "output"
+        nodes: Audio.sinks
+        current: Pipewire.defaultAudioSink
+        onPicked: node => Pipewire.preferredDefaultAudioSink = node
+    }
+
+    Group {
+        title: "input"
+        nodes: Audio.sources
+        current: Pipewire.defaultAudioSource
+        onPicked: node => Pipewire.preferredDefaultAudioSource = node
+    }
+
+    Group {
+        title: "apps"
+        nodes: Audio.streams
+        onPicked: node => Audio.toggleMute(node)
     }
 }

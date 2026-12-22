@@ -60,17 +60,11 @@ PanelWindow {
                 color: Audio.muted ? Theme.fgDim : Theme.fg
             }
 
-            Rectangle {
+            VolumeBar {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Theme.cols(24)
-                height: 6
-                color: Theme.line
-
-                Rectangle {
-                    width: parent.width * Math.min(Audio.volume, 100) / 100
-                    height: parent.height
-                    color: Audio.muted ? Theme.fgDim : Theme.accent
-                }
+                value: Audio.volume / 100
+                muted: Audio.muted
             }
 
             Txt {

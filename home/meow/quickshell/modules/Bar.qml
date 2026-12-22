@@ -72,15 +72,11 @@ PanelWindow {
             visible: Notifs.history.length > 0
         }
 
-        Txt {
+        TextButton {
             visible: Notifs.history.length > 0
             text: `󰂚 ${Notifs.history.length}`
             color: Notifs.centerOpen ? Theme.accent : Theme.yellow
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: Notifs.centerOpen = !Notifs.centerOpen
-            }
+            onClicked: Notifs.centerOpen = !Notifs.centerOpen
         }
 
         Sep {}

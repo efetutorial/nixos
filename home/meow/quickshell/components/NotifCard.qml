@@ -55,16 +55,12 @@ Rectangle {
             Repeater {
                 model: card.modelData.actions.filter(a => a.identifier !== "default")
 
-                Txt {
+                TextButton {
                     required property NotificationAction modelData
 
                     text: `[${modelData?.text ?? ""}]`
                     color: Theme.cyan
-
-                    MouseArea {
-                        anchors.fill: parent
-                        onClicked: parent.modelData?.invoke()
-                    }
+                    onClicked: modelData?.invoke()
                 }
             }
         }

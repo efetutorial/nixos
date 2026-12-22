@@ -9,10 +9,6 @@ Singleton {
 
     property int cpu
     property int mem
-    property real memUsed
-    property real memTotal
-    property real temp: NaN
-    property string tempPath
     property var prev: [0, 0]
 
     FileView {
@@ -25,20 +21,6 @@ Singleton {
         id: meminfo
         path: "/proc/meminfo"
         blockLoading: true
-    }
-
-    FileView {
-        id: thermal
-        path: root.tempPath
-        blockLoading: true
-    }
-
-    Process {
-        running: true
-        command: ["sh", "-c", "grep -lxE 'k10temp|zenpower|coretemp' /sys/class/hwmon/*/name | head -1"]
-        stdout: StdioCollector {
-            onStreamFinished: root.tempPath = text.trim().replace(/name$/, "temp1_input")
-        }
     }
 
     Timer {
@@ -60,14 +42,7 @@ Singleton {
 
             const m = meminfo.text();
             const kb = key => Number(m.match(new RegExp(`^${key}:\\s+(\\d+)`, "m"))[1]);
-            root.memTotal = 1024 * kb("MemTotal");
-            root.memUsed = root.memTotal - 1024 * kb("MemAvailable");
-            root.mem = Math.round(100 * root.memUsed / root.memTotal);
-
-            if (root.tempPath) {
-                thermal.reload();
-                root.temp = Number(thermal.text()) / 1000;
-            }
+            root.mem = Math.round(100 * (1 - kb("MemAvailable") / kb("MemTotal")));
         }
     }
 }

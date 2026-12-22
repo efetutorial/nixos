@@ -25,29 +25,11 @@ ShellRoot {
 
     Mixer {}
 
-    Homelab {}
-
     IpcHandler {
         target: "launcher"
 
-        function apps(): void {
-            launcher.open("apps");
-        }
-
-        function clip(): void {
-            launcher.open("clip");
-        }
-
-        function power(): void {
-            launcher.open("power");
-        }
-    }
-
-    IpcHandler {
-        target: "mixer"
-
-        function toggle(): void {
-            Audio.mixerOpen = !Audio.mixerOpen;
+        function open(mode: string): void {
+            launcher.open(mode);
         }
     }
 
@@ -56,10 +38,6 @@ ShellRoot {
 
         function toggle(): void {
             Notifs.centerOpen = !Notifs.centerOpen;
-        }
-
-        function clear(): void {
-            Notifs.clear();
         }
     }
 }
