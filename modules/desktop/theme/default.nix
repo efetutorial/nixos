@@ -17,8 +17,6 @@
     GTK_THEME = "adw-gtk3-dark";
   };
 
-  xdg.icons.enable = true;
-
   environment.etc."xdg/gtk-3.0/settings.ini".text = ''
     [Settings]
     gtk-theme-name=adw-gtk3-dark

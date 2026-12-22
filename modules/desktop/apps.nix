@@ -20,11 +20,6 @@
     --theme=gruvbox-dark
   '';
 
-  environment.etc."xdg/bottom/bottom.toml".text = ''
-    [flags]
-    basic = true
-  '';
-
   environment.etc."xdg/atuin/config.toml".text = ''
     update_check = false
     style = "compact"

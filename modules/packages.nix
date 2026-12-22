@@ -21,7 +21,6 @@ in
 {
   environment.systemPackages = with pkgs; [
     bfs
-    bottom
     btop
     fastfetch
     hyfetch
@@ -35,7 +34,6 @@ in
     nvtop
     ripgrep
     zsh
-    vim
     aria2
     unzip
     zip
@@ -69,7 +67,6 @@ in
     swappy
     wf-recorder
     libnotify
-    kitty
     wl-clipboard
     kdePackages.dolphin
     kdePackages.ark
@@ -81,7 +78,6 @@ in
     kdePackages.ffmpegthumbs
     kdePackages.qtsvg
     haruna
-    librewolf
     discord
     discord-ptb-fixed
     inputs.discord-phoenix.packages.${system}.default

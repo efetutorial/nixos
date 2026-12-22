@@ -28,8 +28,6 @@ in
     enable = true;
     package = pkgs.sunshine.override { cudaSupport = true; };
     autoStart = false;
-    capSysAdmin = false;
-    openFirewall = false;
     settings = {
       audio_sink = "alsa_output.usb-Razer_Razer_USB_Sound_Card_00000000-00.analog-stereo";
       hevc_mode = 1;

@@ -23,7 +23,6 @@
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 14d";
-    persistent = true;
   };
   nix.optimise = {
     automatic = true;
@@ -41,10 +40,6 @@
   ];
 
   fonts.fontconfig = {
-    antialias = true;
-    hinting.enable = true;
-    hinting.style = "slight";
-    subpixel.rgba = "none";
     defaultFonts = {
       sansSerif = [ "Terminess Nerd Font Mono" ];
       serif = [ "Terminess Nerd Font Mono" ];
