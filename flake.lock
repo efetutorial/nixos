@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796510613,
-        "narHash": "sha256-arKQo5aGeSx3EbDr7fj90CeZxShsqwF36WRXw4TYWyc=",
+        "lastModified": 1797880540,
+        "narHash": "sha256-xzT4MV38XSgDBiNf17ssUtaVIHTXqK/hLELMnoFgAFo=",
         "owner": "areofyl",
         "repo": "fetch",
-        "rev": "3430aa9425862b2e0d29bbbb94d82b451ef53dc0",
+        "rev": "02d52a2462fc9271c94e620bcad67dd4067b9cb7",
         "type": "github"
       },
       "original": {
@@ -42,11 +42,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797439451,
-        "narHash": "sha256-V75pQESebhH1y10aGYEvaX4s6lkc8HxGTOlzLBWx2vA=",
+        "lastModified": 1797862725,
+        "narHash": "sha256-9LsJLEik3HjZEvDbosd8zhzztIgNCMs12eWzbvvwd7o=",
         "owner": "efetutorial",
         "repo": "discord-phoenix-nix",
-        "rev": "28c9d06ee82d1202cdefaeb8a6ecbe37482eb21e",
+        "rev": "06f12fd1a1294685a942fe394205b71d0bf32816",
         "type": "github"
       },
       "original": {
@@ -92,27 +92,6 @@
         "type": "github"
       }
     },
-    "helium": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "utils": "utils"
-      },
-      "locked": {
-        "lastModified": 1797484884,
-        "narHash": "sha256-VgDrPUfRdtx7UpoYXPK8xEobi+NBKMQFDYopXfyLO2Y=",
-        "owner": "schembriaiden",
-        "repo": "helium-browser-nix-flake",
-        "rev": "5a81ab60290a382abe2cd0d2c2e790facce02b99",
-        "type": "github"
-      },
-      "original": {
-        "owner": "schembriaiden",
-        "repo": "helium-browser-nix-flake",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -120,11 +99,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797414674,
-        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
+        "lastModified": 1797895189,
+        "narHash": "sha256-2V/4Rjnoj03zHPd8u4Y1iREXmCli9cF/SktcbP6Ge4I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+        "rev": "85679df5b9599b65f9585b2cd0a763839bc3b5e5",
         "type": "github"
       },
       "original": {
@@ -227,11 +206,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1797570168,
-        "narHash": "sha256-LEC6oGSwGCjequRsLr58NRpmNSa+kwLftm7R+924SSc=",
+        "lastModified": 1797916384,
+        "narHash": "sha256-Fl4kKtulhRNNJxpPBMA6tikv57IXNoilCN7IpIa/CdA=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "f875bdae009cba4079c72bb6760dd88f6d01ac2e",
+        "rev": "47b4cd01127532fe1dfe3baddf7b8763abd93653",
         "type": "github"
       },
       "original": {
@@ -286,7 +265,6 @@
       "inputs": {
         "areofyl-fetch": "areofyl-fetch",
         "discord-phoenix": "discord-phoenix",
-        "helium": "helium",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
         "nix-flatpak": "nix-flatpak",
@@ -314,39 +292,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "systems": {
-      "locked": {
-        "lastModified": 1791244623,
-        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "utils": {
-      "inputs": {
-        "systems": "systems"
-      },
-      "locked": {
-        "lastModified": 1794427683,
-        "narHash": "sha256-o7ey9gEilsxaifqJWnBDlYSKbNWYQYtKwDyXeZU2kaU=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "cd489559845d81f673a12885576016c65cbe9363",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
         "type": "github"
       }
     }

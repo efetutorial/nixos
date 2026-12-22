@@ -118,7 +118,7 @@ in
     yarg
     pcsx2
     sbctl
-    inputs.helium.packages.${system}.default
+    (callPackage ../pkgs/helium.nix { })
     epic-games-launcher
     (callPackage ../pkgs/claude-desktop.nix { })
     (callPackage ../pkgs/iriunwebcam.nix { })
