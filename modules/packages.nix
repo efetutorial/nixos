@@ -80,7 +80,6 @@ in
     kdePackages.plasma-integration
     kdePackages.ffmpegthumbs
     kdePackages.qtsvg
-    emacsPackages.kdeconnect
     haruna
     librewolf
     discord
@@ -101,7 +100,7 @@ in
     kdePackages.kdenlive
     frei0r
     davinci-resolve
-    inputs.nixpkgs-audacity.legacyPackages.${system}.audacity
+    audacity
     prismlauncher
     lunar-client
     heroic

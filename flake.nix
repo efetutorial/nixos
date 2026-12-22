@@ -9,11 +9,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nur.url = "github:nix-community/NUR";
-
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
-
-    nixpkgs-audacity.url = "github:NixOS/nixpkgs/7fd4004d0511991fff3a0524856a9be09e28c5f0";
 
     areofyl-fetch = {
       url = "github:areofyl/fetch";
@@ -49,7 +45,6 @@
         specialArgs = { inherit inputs; };
         modules = [
           inputs.home-manager.nixosModules.home-manager
-          inputs.nur.modules.nixos.default
           inputs.nix-flatpak.nixosModules.nix-flatpak
           inputs.lanzaboote.nixosModules.lanzaboote
           {
