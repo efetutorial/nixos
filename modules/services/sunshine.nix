@@ -29,7 +29,6 @@ in
     package = pkgs.sunshine.override { cudaSupport = true; };
     autoStart = false;
     settings = {
-      audio_sink = "alsa_output.usb-Razer_Razer_USB_Sound_Card_00000000-00.analog-stereo";
       hevc_mode = 1;
       av1_mode = 1;
       output_name = primaryOutput;
