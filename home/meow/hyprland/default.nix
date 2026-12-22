@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 let
   wallpaper = "${config.xdg.dataHome}/wallpapers/akame.png";
@@ -55,7 +60,7 @@ in
           font_color = "rgb(bdbdbd)";
           fade_on_empty = false;
           rounding = 6;
-          font_family = "Terminess Nerd Font Mono";
+          font_family = osConfig.meow.desktop.font;
           placeholder_text = "Password";
           fail_text = "$PAMFAIL";
           dots_spacing = 0.3;
@@ -70,7 +75,7 @@ in
           monitor = "";
           text = "$TIME";
           font_size = 90;
-          font_family = "Terminess Nerd Font Mono";
+          font_family = osConfig.meow.desktop.font;
           position = "-30, 0";
           halign = "right";
           valign = "top";
@@ -79,7 +84,7 @@ in
           monitor = "";
           text = ''cmd[update:60000] LC_TIME=C date +"%A, %d %B %Y"'';
           font_size = 25;
-          font_family = "Terminess Nerd Font Mono";
+          font_family = osConfig.meow.desktop.font;
           position = "-30, -150";
           halign = "right";
           valign = "top";

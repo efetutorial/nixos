@@ -21,4 +21,10 @@
     example = "HDMI-A-1";
     description = "Connector name of the secondary display.";
   };
+
+  options.meow.desktop.font = lib.mkOption {
+    type = lib.types.str;
+    example = "Terminess Nerd Font Mono";
+    description = "Font family used across the desktop.";
+  };
 }

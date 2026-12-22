@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ osConfig, pkgs, ... }:
 
 {
   programs.kitty = {
@@ -6,7 +6,7 @@
     shellIntegration.mode = null;
 
     font = {
-      name = "Terminess Nerd Font Mono";
+      name = osConfig.meow.desktop.font;
       size = 13.5;
     };
 

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   time.timeZone = "Europe/Istanbul";
@@ -36,9 +36,9 @@
 
   fonts.fontconfig = {
     defaultFonts = {
-      sansSerif = [ "Terminess Nerd Font Mono" ];
-      serif = [ "Terminess Nerd Font Mono" ];
-      monospace = [ "Terminess Nerd Font Mono" ];
+      sansSerif = [ config.meow.desktop.font ];
+      serif = [ config.meow.desktop.font ];
+      monospace = [ config.meow.desktop.font ];
     };
   };
 }

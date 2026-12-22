@@ -1,7 +1,12 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  osConfig,
+  pkgs,
+  ...
+}:
 
 let
-  fontName = "Terminess Nerd Font Mono";
+  fontName = osConfig.meow.desktop.font;
   fontSize = 13.5;
 
   gtkColors = {
@@ -105,7 +110,7 @@ let
     "Colors:Window" = baseColors;
   };
 
-  kdeFont = "${fontName},13.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
+  kdeFont = "${fontName},${builtins.toJSON fontSize},-1,5,400,0,0,0,0,0,0,0,0,0,0,1";
 in
 {
   fonts.fontconfig.enable = false;

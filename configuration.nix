@@ -17,6 +17,7 @@
 
   meow.desktop.primaryOutput = "DP-3";
   meow.desktop.secondaryOutput = "HDMI-A-1";
+  meow.desktop.font = "Terminess Nerd Font Mono";
 
   system.stateVersion = "26.05";
 }

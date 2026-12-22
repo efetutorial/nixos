@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ osConfig, pkgs, ... }:
 
 let
   c = {
@@ -269,11 +269,11 @@ in
         dark = "Moonfly";
         light = "Moonfly";
       };
-      ui_font_family = "Terminess Nerd Font Mono";
+      ui_font_family = osConfig.meow.desktop.font;
       ui_font_size = 18;
-      buffer_font_family = "Terminess Nerd Font Mono";
+      buffer_font_family = osConfig.meow.desktop.font;
       buffer_font_size = 18;
-      terminal.font_family = "Terminess Nerd Font Mono";
+      terminal.font_family = osConfig.meow.desktop.font;
 
       base_keymap = "VSCode";
       vim_mode = false;
