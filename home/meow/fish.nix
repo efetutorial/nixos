@@ -44,10 +44,25 @@
     '';
     interactiveShellInit = ''
       source ${pkgs.vimPlugins.vim-moonfly-colors}/extras/moonfly.fish
+      set -g fish_color_user 80a0ff
+      set -g fish_color_host 808080
+      set -g fish_color_host_remote 808080
+      set -g fish_color_cwd e4e4e4
+      set -g fish_color_command 80a0ff
+      set -g fish_color_keyword 80a0ff
+      set -g fish_color_param bdbdbd
+      set -g fish_color_option 808080
+      set -g fish_color_quote e4e4e4
+      set -g fish_color_operator 808080
+      set -g fish_color_redirection 808080
 
       set -g fish_greeting
 
       set -g __fish_git_prompt_showdirtystate 1
+      set -g __fish_git_prompt_color 808080
+      set -g __fish_git_prompt_color_branch bdbdbd
+      set -g __fish_git_prompt_color_dirtystate 80a0ff
+      set -g __fish_git_prompt_color_stagedstate 80a0ff
       set -g __fish_git_prompt_char_dirtystate '*'
       set -g __fish_git_prompt_char_stagedstate '+'
       set -g __fish_git_prompt_char_untrackedfiles ""
@@ -59,33 +74,6 @@
       la = "eza -la --icons=auto --group-directories-first --git --time-style=relative";
       lt = "eza --tree --level=2 --icons=auto --group-directories-first";
     };
-
-    functions.fish_prompt = ''
-      set -l last_status $status
-      set_color 80a0ff --bold
-      echo -n (prompt_pwd --full-length-dirs 2)
-      set_color normal
-      set -l branch (fish_git_prompt '%s')
-      if test -n "$branch"
-          set_color 949494
-          echo -n "   $branch"
-      end
-      if test $last_status -ne 0
-          set_color ff5d5d
-      else
-          set_color bdbdbd
-      end
-      echo -n ' ❯ '
-      set_color normal
-    '';
-
-    functions.fish_right_prompt = ''
-      if test $CMD_DURATION -ge 3000
-          set_color 626262
-          printf '%.1fs' (math $CMD_DURATION / 1000)
-          set_color normal
-      end
-    '';
 
     functions.clear = {
       description = "Clear terminal and scrollback";
