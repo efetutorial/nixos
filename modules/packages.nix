@@ -42,6 +42,7 @@ in
     bind
     nmap
     traceroute
+    wakeonlan
     remmina
     tigervnc
     termius
