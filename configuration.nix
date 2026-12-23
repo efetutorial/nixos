@@ -6,6 +6,7 @@
     ./modules/boot.nix
     ./modules/system.nix
     ./modules/users.nix
+    ./modules/secrets.nix
     ./modules/audio.nix
     ./modules/hardware
     ./modules/networking

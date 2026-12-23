@@ -35,6 +35,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     quickshell-config = {
       url = "github:efetutorial/quickshell-config";
       flake = false;
@@ -56,6 +61,7 @@
           inputs.home-manager.nixosModules.home-manager
           inputs.nix-flatpak.nixosModules.nix-flatpak
           inputs.lanzaboote.nixosModules.lanzaboote
+          inputs.agenix.nixosModules.default
           {
             system.configurationRevision = self.rev or self.dirtyRev or null;
           }
