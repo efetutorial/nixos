@@ -6,4 +6,8 @@ in
     publicKeys = [ nixos ];
     armor = true;
   };
+  "forgejo.age" = {
+    publicKeys = [ nixos ];
+    armor = true;
+  };
 }
