@@ -12,11 +12,11 @@
 
 stdenv.mkDerivation rec {
   pname = "iriunwebcam";
-  version = "2.9.3";
+  version = "2.9.4";
 
   src = fetchurl {
     url = "https://iriun.com/iriunwebcam-${version}.deb";
-    hash = "sha256-NjU2PsZCeIrKHlo/1F7peKtvaawKDSq11orhG8SoDMk=";
+    hash = "sha256-X5SNeAKlYg/MA8otEbfOIhjdS/8dmWjK8VebmBpfs2E=";
   };
 
   nativeBuildInputs = [
