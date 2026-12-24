@@ -227,6 +227,7 @@ in
     ];
     extensions = [
       "html"
+      "emmet"
       "discord-presence"
       "nix"
       "lua"
