@@ -130,6 +130,7 @@ stdenv.mkDerivation rec {
         lib.makeLibraryPath [
           libglvnd
           libpulseaudio
+          libsecret
           pipewire
           systemd
           vulkan-loader
