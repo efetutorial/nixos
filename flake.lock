@@ -172,6 +172,21 @@
         "type": "github"
       }
     },
+    "nixos-eac": {
+      "locked": {
+        "lastModified": 1798176836,
+        "narHash": "sha256-x8VoyA5q8SNmr6cKLFez/Xa5YlrhfU5Y6UckYjIUAxs=",
+        "owner": "efetutorial",
+        "repo": "nixos-eac",
+        "rev": "03a401cdf66fbdbc6f08395bf150ad788e08eed6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "efetutorial",
+        "repo": "nixos-eac",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797460341,
@@ -276,6 +291,7 @@
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
         "nix-flatpak": "nix-flatpak",
+        "nixos-eac": "nixos-eac",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim",
         "openanime": "openanime",

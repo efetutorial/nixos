@@ -20,6 +20,9 @@
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixos-eac.url = "github:efetutorial/nixos-eac";
+
     discord-phoenix = {
       url = "github:efetutorial/discord-phoenix-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -61,6 +64,7 @@
           inputs.home-manager.nixosModules.home-manager
           inputs.nix-flatpak.nixosModules.nix-flatpak
           inputs.lanzaboote.nixosModules.lanzaboote
+          inputs.nixos-eac.nixosModules.default
           inputs.agenix.nixosModules.default
           {
             system.configurationRevision = self.rev or self.dirtyRev or null;
