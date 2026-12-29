@@ -36,7 +36,7 @@ in
     android-tools
     recaf-launcher
     code
-    antigravity-ide
+    (callPackage ../pkgs/antigravity-hub.nix { })
     codex
     claude-code
     bind
