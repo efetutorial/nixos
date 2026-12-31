@@ -80,6 +80,7 @@ in
     davinci-resolve
     audacity
     prismlauncher
+    inputs.bedrock-on-linux.packages.${system}.default
     lunar-client
     heroic
     protonplus

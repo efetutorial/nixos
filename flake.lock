@@ -40,6 +40,26 @@
         "type": "github"
       }
     },
+    "bedrock-on-linux": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798559936,
+        "narHash": "sha256-jnRachDKv7A3CvJWEwFKhnLErBh1N8xuhdD1Y/3EJUY=",
+        "owner": "Wyze3306",
+        "repo": "BedrockOnLinux",
+        "rev": "8e1e0fd8246e9bc52c3f9aa21bef58fd3095ba0a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Wyze3306",
+        "repo": "BedrockOnLinux",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1789760033,
@@ -287,6 +307,7 @@
       "inputs": {
         "agenix": "agenix",
         "areofyl-fetch": "areofyl-fetch",
+        "bedrock-on-linux": "bedrock-on-linux",
         "discord-phoenix": "discord-phoenix",
         "home-manager": "home-manager",
         "lanzaboote": "lanzaboote",
